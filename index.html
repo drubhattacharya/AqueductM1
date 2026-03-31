@@ -7,17 +7,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* ═══ ROOT ═══════════════════════════════════════════════════════════════ */
 :root {
-  --navy:#0B1F35; --navy2:#142840; --teal:#0A8B7F; --teal2:#0FB5A6; --teal3:#CCFBF1;
+  --navy:#0B1F35; --navy2:#142840;
+  --mod:#6D28D9; --mod2:#7C3AED; --mod3:#EDE9FE;
+  --teal:#0A8B7F; --teal2:#0FB5A6; --teal3:#CCFBF1;
   --gold:#B45309; --gold2:#F59E0B; --gold3:#FEF3C7;
-  --blue:#1D4ED8; --blue2:#DBEAFE; --green:#047857; --green2:#D1FAE5;
-  --red:#B91C1C; --red2:#FEE2E2; --purple:#6D28D9; --purple2:#EDE9FE;
+  --green:#047857; --green2:#D1FAE5;
+  --red:#B91C1C; --red2:#FEE2E2;
+  --blue:#1D4ED8; --blue2:#DBEAFE;
   --amber:#92400E; --amber2:#FEF3C7;
-  --ink:#0F172A; --muted:#64748B; --border:rgba(15,23,42,.10); --border2:rgba(15,23,42,.18);
+  --ink:#0F172A; --muted:#64748B;
+  --border:rgba(15,23,42,.10); --border2:rgba(15,23,42,.18);
   --bg:#F1F5F9; --bg2:#F8FAFC; --card:#FFFFFF;
-  --serif:'DM Serif Display','Georgia','Times New Roman',serif;
-  --sans:'DM Sans','Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --serif:'DM Serif Display','Georgia',serif;
+  --sans:'DM Sans','Segoe UI',Arial,sans-serif;
   --mono:'DM Mono','Courier New',monospace;
   --r:12px; --r2:18px;
   --sh:0 2px 12px rgba(11,31,53,.08),0 1px 3px rgba(11,31,53,.04);
@@ -27,230 +30,282 @@
 html{font-size:16px;-webkit-font-smoothing:antialiased;}
 body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;}
 
-/* ═══ PROGRESS HEADER ════════════════════════════════════════════════════ */
+/* ── HEADER ──────────────────────────────────────────────────────────── */
 .prog-header{background:var(--navy);padding:0 28px;position:sticky;top:0;z-index:300;box-shadow:0 2px 20px rgba(0,0,0,.25);}
 .prog-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap;}
 .prog-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;}
-.prog-icon{width:36px;height:36px;background:linear-gradient(135deg,#6D28D9,#7C3AED);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;font-weight:900;color:#fff;}
+.prog-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--mod),var(--mod2));border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;font-weight:900;color:#fff;}
 .prog-title{color:#fff;font-size:13px;font-weight:600;line-height:1.3;}
 .prog-title span{display:block;font-size:10px;font-weight:400;color:rgba(255,255,255,.45);letter-spacing:.06em;text-transform:uppercase;margin-top:1px;}
 .prog-phase-block{display:flex;flex-direction:column;gap:4px;flex:1;}
 .prog-phase-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.35);padding-left:2px;}
-.prog-dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
-.prog-dot{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid transparent;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.35);cursor:default;transition:all .2s;position:relative;flex-shrink:0;}
-.prog-dot.done{background:rgba(109,40,217,.3);border-color:#7C3AED;color:#DDD6FE;cursor:pointer;}
-.prog-dot.active{background:#6D28D9;border-color:#7C3AED;color:#fff;box-shadow:0 0 0 3px rgba(124,58,237,.3);}
-.prog-dot[data-label]:hover::after{content:attr(data-label);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--navy2);color:#fff;font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;white-space:nowrap;pointer-events:none;z-index:10;}
+.prog-dots{display:flex;gap:5px;flex-wrap:wrap;}
+.prog-dot{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid transparent;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.35);cursor:pointer;transition:all .2s;position:relative;flex-shrink:0;}
+.prog-dot.active{background:var(--mod);border-color:var(--mod2);color:#fff;box-shadow:0 0 0 3px rgba(124,58,237,.3);}
+.prog-dot.done{background:rgba(109,40,217,.3);border-color:var(--mod2);color:#DDD6FE;}
+.prog-dot.locked{opacity:.35;cursor:default;}
+.prog-dot[data-label]:hover::after{content:attr(data-label);position:absolute;top:calc(100%+6px);left:50%;transform:translateX(-50%);background:var(--navy2);color:#fff;font-size:10px;padding:3px 8px;border-radius:4px;white-space:nowrap;pointer-events:none;z-index:10;}
 .prog-divider{width:1px;height:28px;background:rgba(255,255,255,.15);flex-shrink:0;}
 .prog-score-wrap{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto;}
 .prog-score{font-size:12px;font-weight:700;color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);padding:4px 10px;border-radius:20px;}
 .prog-phase-pill{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.04em;text-transform:uppercase;}
 .prog-phase-pill.foundation{background:rgba(109,40,217,.2);color:#C4B5FD;border:1px solid rgba(124,58,237,.3);}
 .prog-phase-pill.simulation{background:rgba(245,158,11,.2);color:var(--gold2);border:1px solid rgba(245,158,11,.3);}
-.module-nav{display:flex;align-items:center;gap:6px;margin-left:auto;}
-.mnav-btn{font-size:11px;font-weight:600;color:rgba(255,255,255,.45);background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:4px 10px;cursor:pointer;text-decoration:none;transition:all .15s;}
+.module-nav{display:flex;gap:6px;}
+.mnav-btn{font-size:11px;font-weight:600;color:rgba(255,255,255,.45);background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:4px 10px;cursor:pointer;text-decoration:none;font-family:var(--sans);transition:all .15s;}
 .mnav-btn:hover{color:#fff;border-color:rgba(255,255,255,.3);}
 
-/* ═══ SCENE SHELL ════════════════════════════════════════════════════════ */
+/* ── SCENE ───────────────────────────────────────────────────────────── */
 .scene-wrap{display:none;}
-.scene-wrap.active{display:block;animation:sceneIn .35s ease-out;}
-@keyframes sceneIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.scene-wrap.active{display:block;animation:fadeUp .35s ease-out;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .scene-main{max-width:1080px;margin:0 auto;padding:32px 24px 56px;}
 
-/* ═══ TYPOGRAPHY ═════════════════════════════════════════════════════════ */
-.scene-tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6D28D9;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
-.scene-tag::before{content:'';display:inline-block;width:20px;height:2px;background:#6D28D9;border-radius:1px;}
+/* ── TYPOGRAPHY ──────────────────────────────────────────────────────── */
+.scene-tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mod);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.scene-tag::before{content:'';display:inline-block;width:20px;height:2px;background:var(--mod);border-radius:1px;}
 .display{font-family:var(--serif);font-size:clamp(26px,4vw,40px);line-height:1.15;color:var(--navy);margin-bottom:12px;}
-.display em{color:#6D28D9;font-style:italic;}
+.display em{color:var(--mod);font-style:italic;}
 .lead{font-size:15px;line-height:1.75;color:var(--muted);max-width:700px;margin-bottom:24px;}
 .body-text{font-size:14px;line-height:1.75;color:var(--ink);}
 .body-text strong{color:var(--navy);}
 .section-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
 
-/* ═══ CARDS ══════════════════════════════════════════════════════════════ */
+/* ── CARDS ───────────────────────────────────────────────────────────── */
 .card{background:var(--card);border-radius:var(--r2);padding:24px;box-shadow:var(--sh);border:1px solid var(--border);margin-bottom:16px;}
-.card-navy{background:var(--navy);color:#fff;}
-.card-navy .body-text{color:rgba(255,255,255,.8);}
-.card-purple{background:linear-gradient(135deg,var(--purple2),#fff);border-color:rgba(109,40,217,.15);}
+.card-navy{background:var(--navy);}
+.card-mod{background:linear-gradient(135deg,var(--mod3),#fff);border-color:rgba(109,40,217,.15);}
 .card-gold{background:linear-gradient(135deg,var(--gold3),#fff);border-color:rgba(180,83,9,.15);}
 .card-red{background:linear-gradient(135deg,var(--red2),#fff);border-color:rgba(185,28,28,.15);}
 .card-green{background:linear-gradient(135deg,var(--green2),#fff);border-color:rgba(4,120,87,.15);}
-.card-blue{background:linear-gradient(135deg,var(--blue2),#fff);border-color:rgba(29,78,216,.15);}
-.card-teal{background:linear-gradient(135deg,#f0fdfa,#fff);border-color:rgba(10,139,127,.2);}
+.card-teal{background:linear-gradient(135deg,var(--teal3),#fff);border-color:rgba(10,139,127,.15);}
 
-/* ═══ PILLS & BADGES ═════════════════════════════════════════════════════ */
+/* ── PILLS ───────────────────────────────────────────────────────────── */
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:20px;}
-.pill-purple{background:var(--purple2);color:var(--purple);}
+.pill-mod{background:var(--mod3);color:var(--mod);}
 .pill-gold{background:var(--gold3);color:var(--gold);}
-.pill-navy{background:rgba(11,31,53,.1);color:var(--navy);}
-.pill-blue{background:var(--blue2);color:var(--blue);}
 .pill-green{background:var(--green2);color:var(--green);}
 .pill-red{background:var(--red2);color:var(--red);}
+.pill-navy{background:rgba(11,31,53,.1);color:var(--navy);}
 .pill-teal{background:var(--teal3);color:var(--teal);}
-.conf-high{background:var(--green2);color:var(--green);padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;}
-.conf-med{background:var(--gold3);color:var(--gold);padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;}
-.conf-req{background:var(--amber2);color:var(--amber);padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;}
-.conf-low{background:var(--red2);color:var(--red);padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;}
+.conf-badge-high{background:rgba(4,120,87,.35);color:#A7F3D0;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:700;}
+.conf-badge-req{background:rgba(180,83,9,.35);color:#FDE68A;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:700;}
+.conf-badge-low{background:rgba(185,28,28,.35);color:#FCA5A5;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:700;}
 
-/* ═══ GRIDS ══════════════════════════════════════════════════════════════ */
+/* ── GRIDS ───────────────────────────────────────────────────────────── */
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
 @media(max-width:720px){.g2,.g3{grid-template-columns:1fr;}}
 
-/* ═══ KPI TILES ══════════════════════════════════════════════════════════ */
+/* ── KPI TILES ───────────────────────────────────────────────────────── */
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0;}
 .kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;}
-.kpi.purple{background:rgba(109,40,217,.06);border-color:rgba(109,40,217,.2);}
+.kpi.mod{background:rgba(109,40,217,.06);border-color:rgba(109,40,217,.2);}
 .kpi.green{background:rgba(4,120,87,.06);border-color:rgba(4,120,87,.2);}
 .kpi.gold{background:rgba(180,83,9,.06);border-color:rgba(180,83,9,.2);}
 .kpi.red{background:rgba(185,28,28,.06);border-color:rgba(185,28,28,.2);}
+.kpi.teal{background:rgba(10,139,127,.06);border-color:rgba(10,139,127,.2);}
 .kpi .k-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:3px;}
 .kpi .k-val{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--navy);line-height:1.1;}
 .kpi .k-hint{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4;}
 
-/* ═══ CALLOUTS ═══════════════════════════════════════════════════════════ */
+/* ── CALLOUTS ────────────────────────────────────────────────────────── */
 .callout{border-radius:var(--r);padding:16px 18px;display:flex;gap:12px;margin:16px 0;}
-.callout .c-icon{font-size:18px;flex-shrink:0;line-height:1;}
+.callout .c-icon{font-size:18px;flex-shrink:0;line-height:1.2;}
 .callout .c-body{font-size:14px;line-height:1.7;color:var(--ink);}
 .callout .c-body strong{color:var(--navy);}
-.callout-purple{background:linear-gradient(135deg,var(--purple2),rgba(237,233,254,.4));border:1px solid rgba(109,40,217,.2);}
+.callout-mod{background:linear-gradient(135deg,var(--mod3),rgba(237,233,254,.4));border:1px solid rgba(109,40,217,.2);}
 .callout-gold{background:linear-gradient(135deg,var(--gold3),rgba(254,243,199,.4));border:1px solid rgba(180,83,9,.2);}
 .callout-red{background:linear-gradient(135deg,var(--red2),rgba(254,226,226,.4));border:1px solid rgba(185,28,28,.2);}
 .callout-green{background:linear-gradient(135deg,var(--green2),rgba(209,250,229,.4));border:1px solid rgba(4,120,87,.2);}
+.callout-teal{background:linear-gradient(135deg,var(--teal3),rgba(204,251,241,.4));border:1px solid rgba(10,139,127,.2);}
 .callout-navy{background:linear-gradient(135deg,rgba(20,40,64,.95),rgba(11,31,53,.9));border:1px solid rgba(255,255,255,.08);}
 .callout-navy .c-body{color:rgba(255,255,255,.85);}
 .callout-navy .c-body strong{color:#fff;}
 
-/* ═══ REGULATORY TABLE ═══════════════════════════════════════════════════ */
+/* ── CONFIDENCE BARS (Module 2 pattern) ─────────────────────────────── */
+.conf-bar-wrap{margin:8px 0 4px;}
+.conf-bar-label{display:flex;justify-content:space-between;margin-bottom:5px;}
+.conf-bar-label span{font-size:11px;font-weight:700;color:var(--muted);}
+.conf-bar-track{height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.conf-bar-fill{height:100%;border-radius:4px;transition:width .8s ease;}
+.conf-bar-fill.high{background:linear-gradient(90deg,var(--green),var(--teal2));width:92%;}
+.conf-bar-fill.med{background:linear-gradient(90deg,var(--gold),var(--gold2));width:62%;}
+.conf-bar-fill.req{background:linear-gradient(90deg,var(--amber),var(--gold2));width:45%;}
+.conf-bar-fill.low{background:linear-gradient(90deg,var(--red),#f87171);width:28%;}
+
+/* ── TABS ────────────────────────────────────────────────────────────── */
+.tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.tab-btn{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);font-family:var(--sans);transition:all .15s;}
+.tab-btn.active{background:var(--mod);color:#fff;border-color:var(--mod);}
+.tab-btn:hover:not(.active){border-color:var(--mod);color:var(--mod);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;animation:fadeUp .25s ease-out;}
+
+/* ── REGULATORY TABLE ────────────────────────────────────────────────── */
 .reg-table{width:100%;border-collapse:collapse;margin:12px 0;}
-.reg-table th{background:var(--navy);color:#fff;padding:10px 12px;font-size:11px;font-weight:700;text-align:left;letter-spacing:.04em;}
+.reg-table th{background:var(--navy);color:#fff;padding:10px 13px;font-size:11px;font-weight:700;text-align:left;letter-spacing:.04em;}
 .reg-table th:first-child{border-radius:8px 0 0 0;}
 .reg-table th:last-child{border-radius:0 8px 0 0;}
-.reg-table td{padding:10px 12px;font-size:13px;line-height:1.55;border-bottom:1px solid var(--border);vertical-align:top;}
+.reg-table td{padding:10px 13px;font-size:13px;line-height:1.6;border-bottom:1px solid var(--border);vertical-align:top;}
 .reg-table tr:hover td{background:rgba(109,40,217,.03);}
 .reg-table tr:last-child td{border-bottom:none;}
 
-/* ═══ MATRIX TABLE ═══════════════════════════════════════════════════════ */
-.matrix-table{width:100%;border-collapse:collapse;margin:12px 0;}
-.matrix-table th{background:linear-gradient(135deg,#142840,#1e3a5f);color:#fff;padding:10px 12px;font-size:11px;font-weight:700;text-align:left;}
-.matrix-table td{padding:10px 12px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55;}
-.matrix-table tr:nth-child(even) td{background:var(--bg2);}
-.status-met{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--green);background:var(--green2);padding:2px 8px;border-radius:10px;}
-.status-req{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--amber);background:var(--amber2);padding:2px 8px;border-radius:10px;}
-.status-elig{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--blue);background:var(--blue2);padding:2px 8px;border-radius:10px;}
-.status-strong{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--teal);background:var(--teal3);padding:2px 8px;border-radius:10px;}
+/* ── SAFE HARBOR SELF-ASSESSMENT TOOL ───────────────────────────────── */
+.sh-tool{margin:20px 0;}
+.sh-criterion{border:1.5px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden;transition:border-color .2s;}
+.sh-criterion.met{border-color:var(--green);}
+.sh-criterion.gov{border-color:var(--gold);}
+.sh-criterion.fail{border-color:var(--red);}
+.sh-header{padding:13px 16px;display:flex;align-items:flex-start;gap:12px;background:var(--bg2);}
+.sh-num{width:28px;height:28px;border-radius:50%;background:rgba(11,31,53,.1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--navy);flex-shrink:0;}
+.sh-criterion.met .sh-num{background:var(--green);color:#fff;}
+.sh-criterion.gov .sh-num{background:var(--gold);color:#fff;}
+.sh-criterion.fail .sh-num{background:var(--red);color:#fff;}
+.sh-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:2px;}
+.sh-req{font-size:12px;color:var(--muted);line-height:1.5;}
+.sh-controls{display:flex;gap:6px;margin-left:auto;flex-shrink:0;}
+.sh-btn{padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid;font-family:var(--sans);transition:all .15s;background:none;}
+.sh-btn.btn-met{border-color:var(--green);color:var(--green);}
+.sh-btn.btn-met:hover,.sh-btn.btn-met.sel{background:var(--green);color:#fff;}
+.sh-btn.btn-gov{border-color:var(--gold);color:var(--gold);}
+.sh-btn.btn-gov:hover,.sh-btn.btn-gov.sel{background:var(--gold);color:#fff;}
+.sh-btn.btn-fail{border-color:var(--red);color:var(--red);}
+.sh-btn.btn-fail:hover,.sh-btn.btn-fail.sel{background:var(--red);color:#fff;}
+.sh-expand{display:none;padding:12px 16px;border-top:1px solid var(--border);font-size:13px;line-height:1.7;color:var(--ink);}
+.sh-criterion.met .sh-expand,.sh-criterion.gov .sh-expand,.sh-criterion.fail .sh-expand{display:block;}
+.sh-score-bar{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:16px 20px;margin-top:16px;display:flex;align-items:center;gap:20px;}
+.sh-score-ring{width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--shpct,0)*1%),var(--border) 0);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sh-score-inner{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px;font-weight:800;color:var(--navy);}
+.sh-verdict{flex:1;}
+.sh-verdict-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.sh-verdict-sub{font-size:12px;color:var(--muted);line-height:1.5;}
 
-/* ═══ DECISION QUESTION ══════════════════════════════════════════════════ */
-.q-stem{font-size:16px;font-weight:600;color:var(--navy);line-height:1.55;margin-bottom:18px;}
-.q-options{display:flex;flex-direction:column;gap:10px;}
-.q-opt{background:var(--card);border:2px solid var(--border);border-radius:var(--r);padding:14px 18px;cursor:pointer;transition:all .2s;display:flex;gap:12px;align-items:flex-start;}
-.q-opt:hover{border-color:#6D28D9;background:rgba(109,40,217,.03);}
-.q-opt.selected{border-color:#6D28D9;background:rgba(109,40,217,.06);}
-.q-opt.correct{border-color:var(--green);background:rgba(4,120,87,.06);pointer-events:none;}
-.q-opt.incorrect{border-color:var(--red);background:rgba(185,28,28,.04);pointer-events:none;}
-.q-opt.revealed-correct{border-color:var(--green);background:rgba(4,120,87,.04);pointer-events:none;}
-.q-letter{width:26px;height:26px;border-radius:50%;background:rgba(11,31,53,.08);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--navy);flex-shrink:0;}
-.q-opt.correct .q-letter{background:var(--green);color:#fff;}
-.q-opt.incorrect .q-letter{background:var(--red);color:#fff;}
-.q-opt.revealed-correct .q-letter{background:var(--green);color:#fff;}
-.q-text{font-size:14px;line-height:1.6;color:var(--ink);}
-.q-feedback{margin-top:16px;padding:14px 18px;border-radius:var(--r);font-size:14px;line-height:1.65;display:none;}
-.q-feedback.show{display:block;}
-.q-feedback.fb-correct{background:rgba(4,120,87,.08);border:1px solid rgba(4,120,87,.25);color:var(--ink);}
-.q-feedback.fb-incorrect{background:rgba(185,28,28,.06);border:1px solid rgba(185,28,28,.2);color:var(--ink);}
+/* ── CHNA CHAIN (clickable nodes) ───────────────────────────────────── */
+.chain-steps{display:flex;flex-direction:column;gap:0;margin:16px 0;}
+.chain-item{display:flex;gap:14px;padding:14px 0;position:relative;cursor:pointer;}
+.chain-item:not(:last-child)::after{content:'';position:absolute;left:18px;top:50px;width:2px;height:calc(100% - 20px);background:rgba(109,40,217,.2);}
+.chain-node{width:36px;height:36px;border-radius:50%;background:rgba(109,40,217,.12);border:2px solid rgba(109,40,217,.25);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--mod);flex-shrink:0;transition:all .2s;}
+.chain-item.active .chain-node{background:var(--mod);border-color:var(--mod2);color:#fff;}
+.chain-item.confirmed .chain-node{background:var(--green);border-color:var(--green);color:#fff;}
+.chain-content{flex:1;padding-top:4px;}
+.chain-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.chain-short{font-size:13px;color:var(--muted);}
+.chain-detail{display:none;margin-top:10px;padding:12px 14px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--border);font-size:13px;line-height:1.7;color:var(--ink);}
+.chain-item.active .chain-detail{display:block;animation:fadeUp .2s ease-out;}
+.chain-confirm-btn{display:none;margin-top:10px;}
+.chain-item.active .chain-confirm-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--green);color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--sans);}
+.chain-progress{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 16px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--border);}
+.chain-progress-bar{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
+.chain-progress-fill{height:100%;background:linear-gradient(90deg,var(--mod),var(--green));border-radius:3px;transition:width .4s ease;}
+.chain-progress-label{font-size:12px;font-weight:700;color:var(--navy);white-space:nowrap;}
 
-/* ═══ SCENARIO VIGNETTE ══════════════════════════════════════════════════ */
+/* ── ENFORCEMENT STATS ───────────────────────────────────────────────── */
+.enforce-stat{background:linear-gradient(135deg,var(--navy),#1e3a5f);border-radius:var(--r2);padding:20px;text-align:center;margin-bottom:0;}
+.enforce-stat .es-val{font-family:var(--mono);font-size:28px;font-weight:700;color:#fff;line-height:1;}
+.enforce-stat .es-label{font-size:11px;color:rgba(255,255,255,.5);margin-top:6px;line-height:1.4;}
+.enforce-stat .es-sub{font-size:10px;color:rgba(255,255,255,.35);margin-top:3px;}
+
+/* ── WATERFALL (Module 2 pattern) ───────────────────────────────────── */
+.wf-wrap{display:flex;flex-direction:column;gap:6px;margin:14px 0;}
+.w-row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;font-size:13px;opacity:0;transform:translateX(-6px);transition:all .2s;}
+.w-row.vis{opacity:1;transform:none;}
+.w-row.pos{background:rgba(4,120,87,.07);border:1px solid rgba(4,120,87,.15);}
+.w-row.neg{background:rgba(185,28,28,.06);border:1px solid rgba(185,28,28,.12);}
+.w-row.tot{background:linear-gradient(135deg,var(--navy),#1e3a5f);color:#fff;border:1px solid rgba(255,255,255,.1);}
+.w-row .w-label{font-size:13px;color:inherit;}
+.w-row.tot .w-label{color:rgba(255,255,255,.8);}
+.w-row .w-val{font-family:var(--mono);font-weight:700;font-size:14px;}
+.w-row.pos .w-val{color:var(--green);}
+.w-row.neg .w-val{color:var(--red);}
+.w-row.tot .w-val{color:#fff;}
+
+/* ── CHOICE BUTTONS ──────────────────────────────────────────────────── */
+.choice-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.choice-btn{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:14px 18px;cursor:pointer;text-align:left;font-size:14px;font-family:var(--sans);color:var(--ink);transition:all .18s;display:flex;gap:12px;align-items:flex-start;line-height:1.6;}
+.choice-btn:hover:not(:disabled){border-color:var(--mod);background:rgba(109,40,217,.03);}
+.choice-btn:disabled{cursor:default;}
+.choice-btn .opt-letter{width:26px;height:26px;border-radius:50%;background:rgba(11,31,53,.07);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--navy);flex-shrink:0;margin-top:1px;}
+.choice-btn.reveal-correct{border-color:var(--green);background:rgba(4,120,87,.06);}
+.choice-btn.reveal-correct .opt-letter{background:var(--green);color:#fff;}
+.choice-btn.selected-correct{border-color:var(--green);background:rgba(4,120,87,.08);}
+.choice-btn.selected-correct .opt-letter{background:var(--green);color:#fff;}
+.choice-btn.selected-wrong{border-color:var(--red);background:rgba(185,28,28,.05);}
+.choice-btn.selected-wrong .opt-letter{background:var(--red);color:#fff;}
+.choice-btn.dimmed{opacity:.4;}
+.feedback-box{display:none;padding:16px 18px;border-radius:var(--r);margin-top:8px;font-size:14px;line-height:1.7;}
+.feedback-box.correct{background:rgba(4,120,87,.08);border:1px solid rgba(4,120,87,.25);}
+.feedback-box.wrong{background:rgba(185,28,28,.06);border:1px solid rgba(185,28,28,.2);}
+.feedback-box h4{font-size:13px;font-weight:800;margin-bottom:6px;}
+.feedback-box.correct h4{color:var(--green);}
+.feedback-box.wrong h4{color:var(--red);}
+
+/* ── SCORE RING ──────────────────────────────────────────────────────── */
+.score-ring-wrap{display:flex;justify-content:center;margin:24px 0;}
+.score-ring{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--mod) calc(var(--pct)*1%),#e2e8f0 0);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--border);}
+.score-inner{background:#fff;width:90px;height:90px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-inner .num{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--navy);line-height:1;}
+.score-inner .den{font-size:11px;color:var(--muted);}
+
+/* ── VIGNETTE ────────────────────────────────────────────────────────── */
 .vignette{background:linear-gradient(135deg,#1e2d45,#142840);border-radius:var(--r2);padding:24px 28px;color:#fff;margin-bottom:20px;border:1px solid rgba(255,255,255,.06);}
-.vignette-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:10px;}
-.vignette-title{font-family:var(--serif);font-size:20px;color:#fff;margin-bottom:10px;}
+.vignette-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px;}
+.vignette-title{font-family:var(--serif);font-size:18px;color:#fff;margin-bottom:8px;}
 .vignette-body{font-size:14px;line-height:1.75;color:rgba(255,255,255,.75);}
-.vignette-body strong{color:#fff;}
 
-/* ═══ GUARDRAIL ══════════════════════════════════════════════════════════ */
-.guardrail{background:linear-gradient(135deg,#FEF3C7,rgba(254,243,199,.5));border:1.5px solid rgba(180,83,9,.25);border-radius:var(--r);padding:16px 18px;margin:16px 0;display:flex;gap:12px;}
+/* ── GUARDRAIL ───────────────────────────────────────────────────────── */
+.guardrail{background:linear-gradient(135deg,var(--gold3),rgba(254,243,199,.5));border:1.5px solid rgba(180,83,9,.25);border-radius:var(--r);padding:16px 18px;margin:16px 0;display:flex;gap:12px;}
 .guardrail-icon{font-size:18px;flex-shrink:0;}
 .guardrail-body{font-size:13px;line-height:1.7;color:var(--ink);}
 .guardrail-body strong{color:var(--gold);}
 
-/* ═══ CHNA CHAIN ═════════════════════════════════════════════════════════ */
-.chain-steps{display:flex;flex-direction:column;gap:0;}
-.chain-step{display:flex;gap:14px;padding:14px 0;position:relative;}
-.chain-step:not(:last-child)::after{content:'';position:absolute;left:19px;top:46px;width:2px;height:calc(100% - 18px);background:rgba(109,40,217,.2);}
-.chain-num{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#6D28D9,#7C3AED);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;}
-.chain-content{flex:1;padding-top:7px;}
-.chain-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px;}
-.chain-desc{font-size:13px;color:var(--muted);line-height:1.6;}
-.chain-tag{display:inline-block;font-size:10px;font-weight:700;background:var(--purple2);color:var(--purple);padding:2px 8px;border-radius:10px;margin-top:5px;}
-
-/* ═══ REFLECTION BOX ═════════════════════════════════════════════════════ */
-.reflect-box{background:linear-gradient(135deg,#1e2d45,#142840);border-radius:var(--r2);padding:24px 28px;margin:20px 0;}
-.reflect-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:12px;}
-.reflect-title{font-family:var(--serif);font-size:18px;color:#fff;margin-bottom:14px;font-style:italic;}
-.reflect-items{display:flex;flex-direction:column;gap:12px;}
-.reflect-item{display:flex;gap:10px;font-size:14px;color:rgba(255,255,255,.75);line-height:1.65;}
-.reflect-item::before{content:'';width:6px;height:6px;border-radius:50%;background:rgba(196,181,253,.5);flex-shrink:0;margin-top:8px;}
-
-/* ═══ XREF ROW ═══════════════════════════════════════════════════════════ */
-.xref-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);}
-.xref{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;}
-.xref-platform{background:rgba(11,31,53,.07);color:var(--navy);border:1px solid var(--border2);}
-.xref-workbook{background:var(--purple2);color:var(--purple);border:1px solid rgba(109,40,217,.2);}
-.xref-m2{background:var(--gold3);color:var(--gold);border:1px solid rgba(180,83,9,.2);}
-
-/* ═══ CITE ═══════════════════════════════════════════════════════════════ */
-.cite{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(109,40,217,.15);color:var(--purple);font-size:9px;font-weight:700;cursor:pointer;margin-left:2px;vertical-align:super;transition:background .15s;}
+/* ── CITE ────────────────────────────────────────────────────────────── */
+.cite{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(109,40,217,.15);color:var(--mod);font-size:9px;font-weight:700;cursor:pointer;margin-left:2px;vertical-align:super;transition:background .15s;}
 .cite:hover{background:rgba(109,40,217,.3);}
-
-/* ═══ CITATION PANEL ════════════════════════════════════════════════════ */
-.cite-panel{position:fixed;bottom:0;right:0;width:380px;max-height:55vh;background:var(--card);border-radius:var(--r2) var(--r2) 0 0;box-shadow:var(--sh2);border:1px solid var(--border2);border-bottom:none;padding:20px 22px;z-index:500;transform:translateY(100%);transition:transform .3s ease;overflow-y:auto;}
-.cite-panel.open{transform:translateY(0);}
+.cite-panel{position:fixed;bottom:0;right:0;width:380px;max-height:55vh;background:var(--card);border-radius:var(--r2) var(--r2) 0 0;box-shadow:var(--sh2);border:1px solid var(--border2);border-bottom:none;padding:20px 22px;z-index:500;transform:translateY(100%);transition:transform .3s;overflow-y:auto;}
+.cite-panel.show{transform:translateY(0);}
 .cp-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:18px;cursor:pointer;color:var(--muted);}
 .cp-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;padding-right:24px;}
 .cp-body{font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:6px;}
 .cp-meta{font-size:11px;color:var(--muted);}
 
-/* ═══ SCORE RING ═════════════════════════════════════════════════════════ */
-.score-ring-wrap{display:flex;justify-content:center;margin:20px 0;}
-.score-ring{width:120px;height:120px;border-radius:50%;background:conic-gradient(#6D28D9 calc(var(--pct)*1%),rgba(11,31,53,.1) 0);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(109,40,217,.1);transition:--pct .8s ease;}
-.score-inner{width:90px;height:90px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;}
-.score-inner .num{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--navy);}
-.score-inner .den{font-size:11px;color:var(--muted);}
+/* ── XREF ────────────────────────────────────────────────────────────── */
+.xref-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);}
+.xref{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;}
+.xref-platform{background:rgba(11,31,53,.07);color:var(--navy);border:1px solid var(--border2);}
+.xref-workbook{background:var(--mod3);color:var(--mod);border:1px solid rgba(109,40,217,.2);}
+.xref-m2{background:var(--gold3);color:var(--gold);border:1px solid rgba(180,83,9,.2);}
 
-/* ═══ DEBRIEF ITEMS ══════════════════════════════════════════════════════ */
-.debrief-item{background:var(--card);border-radius:var(--r);padding:16px 18px;margin-bottom:10px;border:1px solid var(--border);}
-.debrief-q{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em;}
-.debrief-your{font-size:13px;color:var(--ink);margin-bottom:6px;}
-.debrief-correct{font-size:13px;font-weight:600;color:var(--green);margin-bottom:6px;}
-.debrief-exp{font-size:13px;line-height:1.65;color:var(--muted);}
+/* ── DEBRIEF ─────────────────────────────────────────────────────────── */
+.debrief-card{background:var(--card);border-radius:var(--r);padding:16px 18px;margin-bottom:10px;border:1px solid var(--border);}
+.debrief-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:5px;}
+.debrief-verdict{font-size:13px;font-weight:700;margin-bottom:5px;}
+.debrief-verdict.ok{color:var(--green);}
+.debrief-verdict.ng{color:var(--red);}
+.debrief-expert{font-size:13px;color:var(--muted);line-height:1.65;}
 
-/* ═══ NAV ROW ════════════════════════════════════════════════════════════ */
+/* ── NAV ─────────────────────────────────────────────────────────────── */
 .nav-row{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;align-items:center;}
 .btn{padding:11px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:var(--sans);border:none;transition:all .18s;}
-.btn-primary{background:#6D28D9;color:#fff;}
-.btn-primary:hover{background:#5B21B6;}
+.btn-primary{background:var(--mod);color:#fff;}
+.btn-primary:hover{background:var(--mod2);}
 .btn-primary:disabled{opacity:.4;cursor:default;}
 .btn-secondary{background:var(--card);color:var(--navy);border:1.5px solid var(--border2);}
-.btn-secondary:hover{border-color:#6D28D9;color:#6D28D9;}
+.btn-secondary:hover{border-color:var(--mod);color:var(--mod);}
 .hr-section{border:none;border-top:1px solid var(--border);margin:24px 0;}
-.tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
-.tab-btn{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);font-family:var(--sans);transition:all .15s;}
-.tab-btn.active{background:#6D28D9;color:#fff;border-color:#6D28D9;}
-.tab-btn:hover:not(.active){border-color:#6D28D9;color:#6D28D9;}
-.tab-panel{display:none;}
-.tab-panel.active{display:block;}
 </style>
 </head>
 <body>
 
-<!-- ═══ CITATION PANEL ════════════════════════════════════════════════════════ -->
+<!-- CITATION PANEL -->
 <div class="cite-panel" id="citePanel">
   <button class="cp-close" onclick="closeCite()">✕</button>
-  <div class="cp-title" id="cpTitle">Citation</div>
+  <div class="cp-title" id="cpTitle"></div>
   <div class="cp-body" id="cpBody"></div>
   <div class="cp-meta" id="cpMeta"></div>
 </div>
 
-<!-- ═══ PROGRESS HEADER ══════════════════════════════════════════════════════ -->
+<!-- PROGRESS HEADER -->
 <header class="prog-header">
   <div class="prog-inner">
     <div class="prog-brand">
@@ -259,12 +314,12 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:10
         <span>Aqueduct Executive Training · Module 1 of 5</span>
       </div>
     </div>
-    <div class="prog-phase-block" id="phase1Nav">
+    <div class="prog-phase-block">
       <div class="prog-phase-label">Phase 1 — Foundation</div>
       <div class="prog-dots" id="p1Dots"></div>
     </div>
     <div class="prog-divider"></div>
-    <div class="prog-phase-block" id="phase2Nav" style="opacity:.4;">
+    <div class="prog-phase-block" id="phase2Block" style="opacity:.4;">
       <div class="prog-phase-label">Phase 2 — Application</div>
       <div class="prog-dots" id="p2Dots"></div>
     </div>
@@ -281,527 +336,602 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:10
 
 <div id="sceneContainer">
 
-<!-- ══════════════════════════════════════════════════════════════════════
-     F1 — WHY REGULATION COMES FIRST
-══════════════════════════════════════════════════════════════════════ -->
+<!-- ═══ F1 — DESIGN PRINCIPLE ═══════════════════════════════════════════ -->
 <div class="scene-wrap active" id="f1">
 <div class="scene-main">
   <div class="scene-tag">Foundation 1 of 5 · Design Principle</div>
-  <h1 class="display">Regulation is the <em>Design Constraint</em>,<br>not the Obstacle</h1>
-  <p class="lead">Every financial layer in this program — FFS recovery, CCM/TCM billing, VBC earn-back — is only accessible if the program is correctly structured under applicable law. The regulatory imperative is not a list of rules to navigate around. It is the architecture that makes the program sustainable.</p>
+  <h1 class="display">Regulation Is the<br><em>Architecture</em>, Not the Obstacle</h1>
+  <p class="lead">Every financial layer in the Aqueduct program — FFS recovery, CCM/TCM billing, VBC earn-back — is accessible only if the program is correctly structured under applicable law. This is not a compliance checkbox. It is the load-bearing structure that makes every downstream dollar defensible.</p>
 
   <div class="callout callout-navy">
     <div class="c-icon">🏛️</div>
-    <div class="c-body"><strong>Core Principle:</strong> Programs designed as clinical tools, documented as clinical programs, and governed as clinical services are generally well-positioned under OIG scrutiny. Programs designed primarily as revenue vehicles and retrofitted with clinical justification are the ones that attract enforcement attention. This distinction is not semantic — it determines every structural decision you will make.</div>
+    <div class="c-body"><strong>Core Principle:</strong> Programs designed as clinical tools, documented as clinical programs, and governed as clinical services are generally well-positioned under OIG scrutiny. Programs designed primarily as revenue vehicles and retrofitted with clinical justification attract enforcement attention. The distinction is not semantic — it determines every structural decision you will make.<span class="cite" onclick="showCite(1)">1</span></div>
   </div>
 
-  <div class="g2" style="margin-top:20px;">
+  <div class="section-label" style="margin-top:24px;">The Enforcement Environment — March 2026</div>
+  <div class="g3" style="gap:12px;margin-bottom:20px;">
+    <div class="enforce-stat">
+      <div class="es-val">$6.8B</div>
+      <div class="es-label">DOJ FCA settlements<br>FY 2025</div>
+      <div class="es-sub">$5.7B from healthcare<span class="cite" onclick="showCite(2)">2</span></div>
+    </div>
+    <div class="enforce-stat">
+      <div class="es-val">$28,619</div>
+      <div class="es-label">Max FCA penalty<br>per false claim</div>
+      <div class="es-sub">Plus treble damages · July 2025<span class="cite" onclick="showCite(3)">3</span></div>
+    </div>
+    <div class="enforce-stat">
+      <div class="es-val">$15M</div>
+      <div class="es-label">Bluestone CCM settlement</div>
+      <div class="es-sub">First major CCM billing FCA case · June 2024<span class="cite" onclick="showCite(2)">2</span></div>
+    </div>
+  </div>
+
+  <div class="g2">
     <div class="card card-green">
       <div class="pill pill-green" style="margin-bottom:12px;">✓ Well-Positioned Design</div>
-      <ul style="font-size:14px;line-height:1.9;color:var(--ink);padding-left:18px;">
-        <li>Clinical tool serving an identified patient population</li>
-        <li>Documented in response to CHNA-identified need</li>
-        <li>Governed by a clinical program with compliance oversight</li>
-        <li>Revenue is a consequence of better care, not the purpose</li>
+      <ul style="font-size:14px;line-height:1.9;padding-left:18px;color:var(--ink);">
+        <li>Clinical tool responding to a documented CHNA-identified need</li>
+        <li>Eligibility determined by clinical criteria, independent of funder relationship</li>
+        <li>Revenue is a consequence of better care delivery</li>
+        <li>All vendor, bank, and patient contracts reviewed by compliance before execution</li>
       </ul>
     </div>
     <div class="card card-red">
-      <div class="pill pill-red" style="margin-bottom:12px;">✗ OIG Attention Risk</div>
-      <ul style="font-size:14px;line-height:1.9;color:var(--ink);padding-left:18px;">
-        <li>Revenue vehicle with clinical justification retrofitted</li>
-        <li>Transportation conditioned on use of specific services</li>
-        <li>Marketing language in patient communications</li>
-        <li>Bank CRA contribution structured to induce referrals</li>
+      <div class="pill pill-red" style="margin-bottom:12px;">✗ OIG Attention Profile</div>
+      <ul style="font-size:14px;line-height:1.9;padding-left:18px;color:var(--ink);">
+        <li>Revenue vehicle with clinical justification retrofitted after structuring</li>
+        <li>Transportation conditioned — explicitly or implicitly — on use of specific services</li>
+        <li>Marketing language in any patient-facing communication</li>
+        <li>Bank contribution structured to reward patient volume or attendance metrics</li>
       </ul>
     </div>
   </div>
 
-  <div class="callout callout-gold" style="margin-top:8px;">
-    <div class="c-icon">📋</div>
-    <div class="c-body"><strong>Aqueduct Navigator connection:</strong> The Aqueduct platform's CHNA Assessment generates the documentation chain that establishes clinical purpose — from CHNA identification of need through implementation strategy to Schedule H reporting. This chain is your regulatory foundation before any revenue calculation is presented to the board.</div>
-  </div>
-
   <div class="nav-row">
-    <button class="btn btn-primary" onclick="go(2)">The Regulatory Landscape →</button>
+    <button class="btn btn-primary" onclick="goF(2)">The Regulatory Landscape →</button>
   </div>
 </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════════════
-     F2 — REGULATORY FRAMEWORKS AT A GLANCE
-══════════════════════════════════════════════════════════════════════ -->
+<!-- ═══ F2 — REGULATORY FRAMEWORKS ══════════════════════════════════════ -->
 <div class="scene-wrap" id="f2">
 <div class="scene-main">
   <div class="scene-tag">Foundation 2 of 5 · Frameworks</div>
-  <h1 class="display">Seven Frameworks. <em>One Program.</em></h1>
-  <p class="lead">NEMT programs sit at the intersection of fraud and abuse law, accreditation standards, and federal benefits requirements. Understanding each framework's core prohibition — and how NEMT maps to it — is the prerequisite for every structural decision.</p>
+  <h1 class="display">Seven Frameworks.<br><em>One Program. All Simultaneously.</em></h1>
+  <p class="lead">NEMT programs sit at the intersection of fraud and abuse law, accreditation standards, and federal benefits requirements. Each framework is enforced by a different authority on a different timeline. Understanding them as a single integrated constraint — not a checklist — is what separates defensible program design from retrofitted compliance.</p>
 
   <div class="tab-bar">
-    <button class="tab-btn active" onclick="switchTab('fw','t1',this)">AKS &amp; Safe Harbor</button>
-    <button class="tab-btn" onclick="switchTab('fw','t2',this)">FCA &amp; CMPL</button>
-    <button class="tab-btn" onclick="switchTab('fw','t3',this)">TJC &amp; NCQA</button>
-    <button class="tab-btn" onclick="switchTab('fw','t4',this)">Medicaid &amp; CHNA</button>
+    <button class="tab-btn active" onclick="switchTab('fw','aks',this)">AKS &amp; Safe Harbor</button>
+    <button class="tab-btn" onclick="switchTab('fw','fca',this)">FCA &amp; CMPL</button>
+    <button class="tab-btn" onclick="switchTab('fw','tjc',this)">TJC &amp; NCQA</button>
+    <button class="tab-btn" onclick="switchTab('fw','med',this)">Medicaid &amp; CHNA</button>
   </div>
 
-  <div class="tab-panel active" id="fw-t1">
-    <table class="reg-table">
-      <thead><tr><th style="width:22%">Framework</th><th style="width:20%">Authority</th><th style="width:30%">Core Prohibition</th><th>NEMT Relevance</th></tr></thead>
-      <tbody>
-        <tr>
-          <td><strong>Anti-Kickback Statute (AKS)</strong></td>
-          <td>OIG / DOJ</td>
-          <td>Prohibits remuneration to induce or reward referrals of Federal healthcare program business</td>
-          <td>Provider-arranged transportation has been subject to AKS scrutiny; the local transportation safe harbor and non-monetary benefit rules apply<span class="cite" onclick="showCite(1)">1</span></td>
-        </tr>
-        <tr>
-          <td><strong>Safe Harbor Regulations</strong></td>
-          <td>OIG</td>
-          <td>Defines arrangements that do not violate AKS if all requirements are met</td>
-          <td>The 2016 OIG Safe Harbor for transportation specifically addresses NEMT-like arrangements for underserved patients — <em>all six criteria must be satisfied simultaneously</em></td>
-        </tr>
-        <tr>
-          <td><strong>Conflict of Interest Rules</strong></td>
-          <td>CMS, IRS, state law</td>
-          <td>Requires disclosure and management of financial relationships</td>
-          <td>Health system–bank–vendor triangles require governance review; document each relationship and the independence of clinical eligibility determinations</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="callout callout-purple" style="margin-top:4px;">
-      <div class="c-icon">🔑</div>
-      <div class="c-body"><strong>Key distinction:</strong> The Safe Harbor does not eliminate AKS risk — it provides a framework for structuring arrangements that are protected if all conditions are met. Partial compliance with Safe Harbor criteria provides no protection. This is an all-or-nothing analysis.</div>
+  <!-- AKS & Safe Harbor -->
+  <div class="tab-panel active" id="fw-aks">
+    <div class="g2" style="margin-bottom:16px;">
+      <div>
+        <div class="conf-bar-wrap">
+          <div class="conf-bar-label"><span>Enforcement Risk for NEMT Programs</span><span>HIGH</span></div>
+          <div class="conf-bar-track"><div class="conf-bar-fill high"></div></div>
+        </div>
+        <div class="card card-mod" style="margin-top:12px;">
+          <div class="section-label">Anti-Kickback Statute — 42 U.S.C. § 1320a-7b(b)</div>
+          <p class="body-text">Prohibits remuneration to induce or reward referrals of Federal healthcare program business. Provider-arranged transportation — including rides paid for with CRA bank contributions — has been subject to AKS scrutiny.<span class="cite" onclick="showCite(1)">1</span> The key analytical question is always the same: <strong>does the arrangement have the potential to induce referrals or reward past referrals?</strong></p>
+        </div>
+      </div>
+      <div>
+        <div class="conf-bar-wrap">
+          <div class="conf-bar-label"><span>Safe Harbor Protection (if all 6 criteria met)</span><span>COMPLETE</span></div>
+          <div class="conf-bar-track"><div class="conf-bar-fill high"></div></div>
+        </div>
+        <div class="card card-teal" style="margin-top:12px;">
+          <div class="section-label">42 CFR § 1001.952(bb) — Local Transportation Safe Harbor<span class="cite" onclick="showCite(4)">4</span></div>
+          <p class="body-text">Established 2016; last amended January 19, 2021. Protects provider-arranged transportation if — and only if — <strong>all six criteria are satisfied simultaneously</strong>. Partial compliance provides no protection. No OIG advisory opinions since 2022 have modified this framework.</p>
+          <div class="kpi-grid" style="margin-top:10px;">
+            <div class="kpi teal"><div class="k-label">Urban distance limit</div><div class="k-val">25 mi</div></div>
+            <div class="kpi teal"><div class="k-label">Rural distance limit</div><div class="k-val">75 mi</div></div>
+            <div class="kpi green"><div class="k-label">Discharge exception</div><div class="k-val">None</div><div class="k-hint">No distance cap for discharge-to-home trips (2020 amendment)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="guardrail">
+      <div class="guardrail-icon">⚖️</div>
+      <div class="guardrail-body"><strong>All-or-nothing analysis:</strong> The Safe Harbor is not a spectrum. A program that satisfies five of six criteria receives zero protection under the Safe Harbor — it must stand on its own AKS merits. This is why the self-assessment tool in Foundation 3 is not optional pre-work; it is the minimum due diligence required before any structural decision.</div>
     </div>
   </div>
 
-  <div class="tab-panel" id="fw-t2">
-    <table class="reg-table">
-      <thead><tr><th style="width:22%">Framework</th><th style="width:20%">Authority</th><th style="width:30%">Core Prohibition</th><th>NEMT Relevance</th></tr></thead>
-      <tbody>
-        <tr>
-          <td><strong>Civil Monetary Penalties Law (CMPL)</strong></td>
-          <td>OIG</td>
-          <td>Imposes penalties for false claims, kickbacks, and transactions with excluded parties</td>
-          <td>Applies to any billing irregularity in CCM/TCM or coding layers; excluded vendor staff participating in care creates CMPL exposure</td>
-        </tr>
-        <tr>
-          <td><strong>False Claims Act (FCA)</strong></td>
-          <td>DOJ</td>
-          <td>Imposes treble damages plus per-claim penalties for submitting false claims to Federal programs</td>
-          <td>CCM/TCM billing without genuine threshold-meeting time is FCA exposure; the compliance tripwire from Module 2 is an FCA tripwire<span class="cite" onclick="showCite(2)">2</span></td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="callout callout-red" style="margin-top:4px;">
-      <div class="c-icon">⚠️</div>
-      <div class="c-body"><strong>FCA tripwire — CCM/TCM billing:</strong> CCM and TCM time must be (1) real and threshold-meeting, (2) non-duplicative with any other billed code in the same month, and (3) clinical staff time — not patient travel time. All three conditions must be satisfied for every billed episode. This is covered in depth in Module 2.</div>
+  <!-- FCA & CMPL -->
+  <div class="tab-panel" id="fw-fca">
+    <div class="g2" style="margin-bottom:16px;">
+      <div>
+        <div class="conf-bar-wrap">
+          <div class="conf-bar-label"><span>CCM/TCM Billing Risk (2025 enforcement environment)</span><span>RISING</span></div>
+          <div class="conf-bar-track"><div class="conf-bar-fill req"></div></div>
+        </div>
+        <div class="card card-red" style="margin-top:12px;">
+          <div class="section-label">False Claims Act — 31 U.S.C. § 3729<span class="cite" onclick="showCite(3)">3</span></div>
+          <p class="body-text">Treble damages plus <strong>$14,308–$28,619 per false claim</strong> (July 2025 inflation adjustment). DOJ achieved $6.8B in FCA settlements in FY 2025, with $5.7B from healthcare. The June 2024 Bluestone Physician Services settlement (~$15M) was the first major FCA case specifically targeting CCM billing — providers billed for time that did not meet thresholds and upcoded domiciliary visits.<span class="cite" onclick="showCite(2)">2</span></p>
+          <div class="kpi-grid" style="margin-top:10px;">
+            <div class="kpi red"><div class="k-label">Min penalty/claim</div><div class="k-val">$14,308</div></div>
+            <div class="kpi red"><div class="k-label">Max penalty/claim</div><div class="k-val">$28,619</div></div>
+            <div class="kpi red"><div class="k-label">Damages multiplier</div><div class="k-val">3×</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="conf-bar-wrap">
+          <div class="conf-bar-label"><span>CCM/TCM Tripwire Severity</span><span>CRITICAL</span></div>
+          <div class="conf-bar-track"><div class="conf-bar-fill low"></div></div>
+        </div>
+        <div class="card" style="margin-top:12px;border-color:rgba(185,28,28,.25);">
+          <div class="section-label" style="color:var(--red);">The Three-Part FCA Compliance Tripwire</div>
+          <p class="body-text" style="margin-bottom:10px;">CCM and TCM billing must satisfy <em>all three</em> simultaneously or it creates FCA exposure — covered in depth in Module 2:</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;gap:10px;font-size:13px;"><span style="background:var(--red);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">1</span><span><strong>Real and threshold-meeting:</strong> 20 minutes of genuine clinical staff time per month for CCM; 7- or 14-day F2F for TCM. Not estimated. Not inflated.</span></div>
+            <div style="display:flex;gap:10px;font-size:13px;"><span style="background:var(--red);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">2</span><span><strong>Non-duplicative:</strong> Cannot be billed in the same month as certain other care management codes — including TCM within its 30-day window.</span></div>
+            <div style="display:flex;gap:10px;font-size:13px;"><span style="background:var(--red);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">3</span><span><strong>Clinical staff time only:</strong> Patient travel time, administrative scheduling, and ride confirmation calls do not count. EHR time-stamp documentation is required.</span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="tab-panel" id="fw-t3">
-    <table class="reg-table">
-      <thead><tr><th style="width:22%">Framework</th><th style="width:20%">Authority</th><th style="width:30%">Core Standard</th><th>NEMT Relevance</th></tr></thead>
-      <tbody>
-        <tr>
-          <td><strong>TJC Standards</strong></td>
-          <td>The Joint Commission</td>
-          <td>Accreditation standards for community health and patient access; LD.04.03.07 addresses community health needs activities</td>
-          <td>Transportation as a determinant of access — NEMT programs documented against CHNA findings align directly with LD.04.03.07; surveyors may ask how the program connects to identified community health needs</td>
-        </tr>
-        <tr>
-          <td><strong>NCQA Standards</strong></td>
-          <td>NCQA</td>
-          <td>Quality and care management standards including HEDIS measure specifications</td>
-          <td>NEMT supports HEDIS measure performance — Measures 001 (HbA1c poor control), 236 (BP control), and 113 (colorectal screening) — and CCM program accreditation; covered in depth in Module 2</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="callout callout-purple" style="margin-top:4px;">
-      <div class="c-icon">🎓</div>
-      <div class="c-body"><strong>TJC surveyor preparation:</strong> When asked how the NEMT program relates to Standard LD.04.03.07, your response should trace the chain: CHNA identified transportation as a significant need → implementation strategy designated NEMT as a response → program is tracked against LMI patient counts and no-show reduction metrics → outcomes are reported in Schedule H. This chain is your answer.</div>
+  <!-- TJC & NCQA -->
+  <div class="tab-panel" id="fw-tjc">
+    <div class="g2" style="margin-bottom:16px;">
+      <div>
+        <div class="conf-bar-wrap">
+          <div class="conf-bar-label"><span>TJC Accreditation Relevance — 2026</span><span>DIRECT</span></div>
+          <div class="conf-bar-track"><div class="conf-bar-fill high"></div></div>
+        </div>
+        <div class="card card-mod" style="margin-top:12px;">
+          <div class="section-label">NPG Goal 4 EP2 — Effective January 1, 2026<span class="cite" onclick="showCite(5)">5</span></div>
+          <p class="body-text">The Joint Commission's new National Performance Goal 4 — "The hospital prioritizes excellent health outcomes for all" — <strong>explicitly requires screening patients for transportation as a health-related social need</strong> and linking identified needs to a referral resource. This creates a direct accreditation obligation that did not exist before 2026. NEMT programs that are not connected to a documented SDOH screening workflow are now accreditation-non-compliant, not just regulatory-risk.</p>
+          <p class="body-text" style="margin-top:8px;">LD.04.03.07 — community health needs activities — remains the standard for CHNA documentation and implementation strategy.<span class="cite" onclick="showCite(6)">6</span> A TJC surveyor in 2026 may draw on both standards simultaneously.</p>
+        </div>
+      </div>
+      <div>
+        <div class="conf-bar-wrap">
+          <div class="conf-bar-label"><span>NCQA HEDIS Quality Measure Impact</span><span>HIGH</span></div>
+          <div class="conf-bar-track"><div class="conf-bar-fill high"></div></div>
+        </div>
+        <div class="card" style="margin-top:12px;border-color:rgba(10,139,127,.2);">
+          <div class="section-label">HEDIS Measures — MY 2026 Current Names<span class="cite" onclick="showCite(7)">7</span></div>
+          <p class="body-text" style="margin-bottom:10px;"><strong>Note for 2026:</strong> Three key measures have been renamed or restructured since 2022. Update your quality dashboards before presenting to the board:</p>
+          <table style="width:100%;font-size:12px;border-collapse:collapse;">
+            <tr style="background:var(--bg2);"><td style="padding:6px 8px;font-weight:700;">Old Name</td><td style="padding:6px 8px;font-weight:700;">New Name (effective)</td><td style="padding:6px 8px;font-weight:700;">Key Change</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:6px 8px;">HbA1c Poor Control (001)</td><td style="padding:6px 8px;color:var(--teal);font-weight:600;">GSD (MY 2024)</td><td style="padding:6px 8px;">Now accepts CGM/GMI alongside HbA1c</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:6px 8px;">CBP only (236)</td><td style="padding:6px 8px;color:var(--teal);font-weight:600;">CBP + BPC-E (MY 2025)</td><td style="padding:6px 8px;">BPC-E is ECDS-only companion measure</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:6px 8px;">COL admin/hybrid</td><td style="padding:6px 8px;color:var(--teal);font-weight:600;">COL-E ECDS-only (MY 2024)</td><td style="padding:6px 8px;">Ages 45–75; no more hybrid reporting</td></tr>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="tab-panel" id="fw-t4">
-    <table class="reg-table">
-      <thead><tr><th style="width:22%">Framework</th><th style="width:20%">Authority</th><th style="width:30%">Core Requirement</th><th>NEMT Relevance</th></tr></thead>
-      <tbody>
-        <tr>
-          <td><strong>42 CFR 431.53</strong></td>
-          <td>CMS (Medicaid)</td>
-          <td>States must ensure necessary transportation for Medicaid beneficiaries to and from providers</td>
-          <td>Legal foundation for Medicaid NEMT; defines the state obligation and structures the coverage landscape your program operates within<span class="cite" onclick="showCite(3)">3</span></td>
-        </tr>
-        <tr>
-          <td><strong>IRS Form 990 Schedule H</strong></td>
-          <td>IRS</td>
-          <td>Tax-exempt hospitals must document CHNA findings and implementation strategy every three years</td>
-          <td>NEMT programs responding to CHNA-identified transportation barriers qualify as community benefit — but only with a complete, auditable documentation chain (covered in F4)</td>
-        </tr>
-      </tbody>
-    </table>
+  <!-- Medicaid & CHNA -->
+  <div class="tab-panel" id="fw-med">
+    <div class="g2" style="margin-bottom:16px;">
+      <div>
+        <div class="conf-bar-wrap">
+          <div class="conf-bar-label"><span>Federal Mandate Strength</span><span>STATUTORY</span></div>
+          <div class="conf-bar-track"><div class="conf-bar-fill high"></div></div>
+        </div>
+        <div class="card card-teal" style="margin-top:12px;">
+          <div class="section-label">42 CFR § 431.53 + CMS SMD 23-006<span class="cite" onclick="showCite(8)">8</span></div>
+          <p class="body-text">States must ensure necessary transportation for Medicaid beneficiaries. CMS's <strong>September 28, 2023 State Medicaid Director Letter 23-006</strong> — the most comprehensive federal NEMT guidance ever issued — operationalized this mandate with: wait-time standards, transportation network company requirements, driver qualification mandates (valid license, drug-law compliance, background check disclosure per CAA 2021), and explicit prohibitions on denying NEMT based on prior no-shows.<span class="cite" onclick="showCite(8)">8</span> States must incorporate these requirements into MCO contracts by the next contract renewal cycle.</p>
+        </div>
+      </div>
+      <div>
+        <div class="conf-bar-wrap">
+          <div class="conf-bar-label"><span>IRS Schedule H Scrutiny — 2024–2026</span><span>ELEVATED</span></div>
+          <div class="conf-bar-track"><div class="conf-bar-fill req"></div></div>
+        </div>
+        <div class="card card-gold" style="margin-top:12px;">
+          <div class="section-label">IRS Form 990 Schedule H — 2025 Instructions<span class="cite" onclick="showCite(9)">9</span></div>
+          <p class="body-text">Transportation reported under <strong>Part I, Line 7e (Community Health Improvement Services)</strong> counts toward community benefit. Part II (Community Building Activities) does not. The IRS announced audits of <strong>35 nonprofit hospitals</strong> in 2024 and the May 2025 TIGTA report found examination referrals had dropped 98% from FY 2022 to FY 2024 — generating a recommendation to Congress to clarify the community benefit standard. Until Congress acts, the classification decision remains with the hospital and is subject to examiner discretion. The documentation chain in Foundation 4 is your defense.</p>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="nav-row">
-    <button class="btn btn-secondary" onclick="go(1)">← Back</button>
-    <button class="btn btn-primary" onclick="go(3)">The Safe Harbor Analysis →</button>
+    <button class="btn btn-secondary" onclick="goF(1)">← Back</button>
+    <button class="btn btn-primary" onclick="goF(3)">Safe Harbor Self-Assessment →</button>
   </div>
 </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════════════
-     F3 — AKS SAFE HARBOR DECISION MATRIX
-══════════════════════════════════════════════════════════════════════ -->
+<!-- ═══ F3 — SAFE HARBOR SELF-ASSESSMENT TOOL ════════════════════════════ -->
 <div class="scene-wrap" id="f3">
 <div class="scene-main">
-  <div class="scene-tag">Foundation 3 of 5 · Safe Harbor Analysis</div>
-  <h1 class="display">The Safe Harbor <em>Decision Matrix</em></h1>
-  <p class="lead">The 2016 OIG Safe Harbor for transportation (42 CFR § 1001.952) provides specific guidance for provider-arranged NEMT. All six criteria must be met simultaneously. Review the status of each criterion against the Meridian Health System program described in your Aqueduct scenario.</p>
+  <div class="scene-tag">Foundation 3 of 5 · Live Assessment Tool</div>
+  <h1 class="display">Safe Harbor<br><em>Self-Assessment</em></h1>
+  <p class="lead">Assess your program design against each of the six AKS Safe Harbor criteria.<span class="cite" onclick="showCite(4)">4</span> For each criterion, select Met, Requires Governance, or Not Met based on your current program structure. Your compliance score updates in real time. No Safe Harbor protection exists until all six are Met.</p>
 
-  <div class="vignette">
-    <div class="vignette-label">Program Context — Meridian Health System</div>
+  <div class="vignette" style="margin-bottom:20px;">
+    <div class="vignette-label">Reference Program — Meridian Health System</div>
     <div class="vignette-title">450-bed regional health system · 90% LMI patient share · HRSA-designated HPSA</div>
-    <div class="vignette-body">A county transit authority co-sponsors the program at <strong>$60/round trip</strong>. A community bank contributes <strong>$50,000/year in CRA-eligible funding</strong>. All trips are linked to pre-scheduled appointments in the ambulatory network. The program is offered free to eligible patients; no marketing language is used in patient-facing communications.</div>
+    <div class="vignette-body">County transit authority co-sponsors at <strong>$60/round trip</strong>. Community bank contributes <strong>$50,000/year in CRA-eligible funding</strong>. All trips linked to pre-scheduled appointments. Program offered free to eligible patients. No marketing language in any patient-facing communication.</div>
   </div>
 
-  <table class="matrix-table">
-    <thead><tr><th style="width:26%">Safe Harbor Criterion</th><th style="width:36%">Requirement</th><th>Program Status</th></tr></thead>
-    <tbody>
-      <tr>
-        <td><strong>Eligible entity</strong></td>
-        <td>Certain providers including hospitals, FQHCs, and physician practices may offer transportation</td>
-        <td><span class="status-elig">✓ ELIGIBLE</span><br><small style="color:var(--muted);font-size:12px;margin-top:4px;display:block;">450-bed health system qualifies as an eligible entity under the Safe Harbor</small></td>
-      </tr>
-      <tr>
-        <td><strong>Eligible patient</strong></td>
-        <td>Patient must have a pre-scheduled appointment; transportation must be to/from a healthcare facility</td>
-        <td><span class="status-met">✓ MET</span><br><small style="color:var(--muted);font-size:12px;margin-top:4px;display:block;">By design — all trips are linked to scheduled visits in the appointment system</small></td>
-      </tr>
-      <tr>
-        <td><strong>No charge to patient</strong></td>
-        <td>Transportation must be offered free of charge to the patient</td>
-        <td><span class="status-met">✓ MET</span><br><small style="color:var(--muted);font-size:12px;margin-top:4px;display:block;">Patient cost is zero; program absorbs trip cost entirely</small></td>
-      </tr>
-      <tr>
-        <td><strong>No marketing</strong></td>
-        <td>Transportation cannot be used to market or advertise services to the patient</td>
-        <td><span class="status-req">⚠ REQUIRES GOVERNANCE</span><br><small style="color:var(--muted);font-size:12px;margin-top:4px;display:block;">Drivers cannot solicit referrals; all patient-facing scripts must be reviewed by compliance before deployment</small></td>
-      </tr>
-      <tr>
-        <td><strong>No steering</strong></td>
-        <td>Cannot condition transportation on use of specific services or providers</td>
-        <td><span class="status-met">✓ MET</span><br><small style="color:var(--muted);font-size:12px;margin-top:4px;display:block;">Transport is visit-agnostic within the eligible population; eligibility is not conditioned on service selection</small></td>
-      </tr>
-      <tr>
-        <td><strong>LMI / HPSA targeting</strong></td>
-        <td>Safe Harbor provides strongest protection for LMI and HPSA populations</td>
-        <td><span class="status-strong">✓ STRONG</span><br><small style="color:var(--muted);font-size:12px;margin-top:4px;display:block;">90% LMI patient share; HRSA-designated HPSA coverage — maximum Safe Harbor protection</small></td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="sh-tool" id="shTool">
+    <!-- Criterion 1 -->
+    <div class="sh-criterion" id="shc1">
+      <div class="sh-header">
+        <div class="sh-num">1</div>
+        <div style="flex:1;">
+          <div class="sh-title">Eligible entity</div>
+          <div class="sh-req">Hospitals, FQHCs, and certain physician practices may offer transportation under the Safe Harbor</div>
+        </div>
+        <div class="sh-controls">
+          <button class="sh-btn btn-met" onclick="setSH(1,'met',this)">✓ Met</button>
+          <button class="sh-btn btn-gov" onclick="setSH(1,'gov',this)">⚠ Gov</button>
+          <button class="sh-btn btn-fail" onclick="setSH(1,'fail',this)">✗ Fail</button>
+        </div>
+      </div>
+      <div class="sh-expand" id="shx1"></div>
+    </div>
+    <!-- Criterion 2 -->
+    <div class="sh-criterion" id="shc2">
+      <div class="sh-header">
+        <div class="sh-num">2</div>
+        <div style="flex:1;">
+          <div class="sh-title">Eligible patient</div>
+          <div class="sh-req">Patient must have a pre-scheduled appointment; transportation must be to/from a healthcare facility</div>
+        </div>
+        <div class="sh-controls">
+          <button class="sh-btn btn-met" onclick="setSH(2,'met',this)">✓ Met</button>
+          <button class="sh-btn btn-gov" onclick="setSH(2,'gov',this)">⚠ Gov</button>
+          <button class="sh-btn btn-fail" onclick="setSH(2,'fail',this)">✗ Fail</button>
+        </div>
+      </div>
+      <div class="sh-expand" id="shx2"></div>
+    </div>
+    <!-- Criterion 3 -->
+    <div class="sh-criterion" id="shc3">
+      <div class="sh-header">
+        <div class="sh-num">3</div>
+        <div style="flex:1;">
+          <div class="sh-title">No charge to patient</div>
+          <div class="sh-req">Transportation must be offered free of charge; entity bears all costs and may not shift costs to federal programs</div>
+        </div>
+        <div class="sh-controls">
+          <button class="sh-btn btn-met" onclick="setSH(3,'met',this)">✓ Met</button>
+          <button class="sh-btn btn-gov" onclick="setSH(3,'gov',this)">⚠ Gov</button>
+          <button class="sh-btn btn-fail" onclick="setSH(3,'fail',this)">✗ Fail</button>
+        </div>
+      </div>
+      <div class="sh-expand" id="shx3"></div>
+    </div>
+    <!-- Criterion 4 -->
+    <div class="sh-criterion" id="shc4">
+      <div class="sh-header">
+        <div class="sh-num">4</div>
+        <div style="flex:1;">
+          <div class="sh-title">No marketing</div>
+          <div class="sh-req">Transportation cannot be used to market or advertise services; no public advertising of the benefit</div>
+        </div>
+        <div class="sh-controls">
+          <button class="sh-btn btn-met" onclick="setSH(4,'met',this)">✓ Met</button>
+          <button class="sh-btn btn-gov" onclick="setSH(4,'gov',this)">⚠ Gov</button>
+          <button class="sh-btn btn-fail" onclick="setSH(4,'fail',this)">✗ Fail</button>
+        </div>
+      </div>
+      <div class="sh-expand" id="shx4"></div>
+    </div>
+    <!-- Criterion 5 -->
+    <div class="sh-criterion" id="shc5">
+      <div class="sh-header">
+        <div class="sh-num">5</div>
+        <div style="flex:1;">
+          <div class="sh-title">No steering</div>
+          <div class="sh-req">Cannot condition transportation on use of specific services, providers, or suppliers</div>
+        </div>
+        <div class="sh-controls">
+          <button class="sh-btn btn-met" onclick="setSH(5,'met',this)">✓ Met</button>
+          <button class="sh-btn btn-gov" onclick="setSH(5,'gov',this)">⚠ Gov</button>
+          <button class="sh-btn btn-fail" onclick="setSH(5,'fail',this)">✗ Fail</button>
+        </div>
+      </div>
+      <div class="sh-expand" id="shx5"></div>
+    </div>
+    <!-- Criterion 6 -->
+    <div class="sh-criterion" id="shc6">
+      <div class="sh-header">
+        <div class="sh-num">6</div>
+        <div style="flex:1;">
+          <div class="sh-title">LMI or HPSA targeting</div>
+          <div class="sh-req">Safe Harbor provides strongest protection for low-income and HPSA-designated populations; must document LMI patient share</div>
+        </div>
+        <div class="sh-controls">
+          <button class="sh-btn btn-met" onclick="setSH(6,'met',this)">✓ Met</button>
+          <button class="sh-btn btn-gov" onclick="setSH(6,'gov',this)">⚠ Gov</button>
+          <button class="sh-btn btn-fail" onclick="setSH(6,'fail',this)">✗ Fail</button>
+        </div>
+      </div>
+      <div class="sh-expand" id="shx6"></div>
+    </div>
+  </div>
 
-  <div class="guardrail">
+  <!-- Live score -->
+  <div class="sh-score-bar" id="shScoreBar">
+    <div class="sh-score-ring" style="--shpct:0;" id="shRing">
+      <div class="sh-score-inner" id="shScoreNum">0/6</div>
+    </div>
+    <div class="sh-verdict">
+      <div class="sh-verdict-title" id="shVerdictTitle">Assess each criterion to generate your compliance profile</div>
+      <div class="sh-verdict-sub" id="shVerdictSub">All six criteria must be Met to qualify for Safe Harbor protection. A single Fail removes all protection.</div>
+    </div>
+  </div>
+
+  <div class="guardrail" style="margin-top:16px;">
     <div class="guardrail-icon">⚖️</div>
-    <div class="guardrail-body"><strong>Compliance Guardrail:</strong> This matrix is a preliminary educational tool, not legal advice. AKS Safe Harbor analysis requires counsel familiar with OIG guidance, your state's Medicaid regulations, and your specific contractual structure with the transportation vendor and bank partner. Consult healthcare legal counsel before program launch.</div>
-  </div>
-
-  <div class="callout callout-purple">
-    <div class="c-icon">💡</div>
-    <div class="c-body"><strong>The bank contribution question:</strong> Your legal counsel will ask whether the bank's $50,000 CRA contribution — structured as a community development activity payment — could be characterized as remuneration that induces referrals. The answer turns on the independence of clinical eligibility determination. If eligibility is determined solely by clinical criteria independent of the bank relationship, the risk is significantly reduced. Document this independence in your program governance structure.</div>
+    <div class="guardrail-body"><strong>Compliance guardrail:</strong> This tool is a preliminary educational assessment, not legal advice. AKS Safe Harbor analysis requires counsel familiar with OIG guidance, your state Medicaid regulations, and your specific contractual structure. Consult healthcare legal counsel before program launch, and present this assessment — not as a legal opinion — but as documentation of your due diligence process.</div>
   </div>
 
   <div class="nav-row">
-    <button class="btn btn-secondary" onclick="go(2)">← Back</button>
-    <button class="btn btn-primary" onclick="go(4)">CHNA Documentation Requirements →</button>
+    <button class="btn btn-secondary" onclick="goF(2)">← Back</button>
+    <button class="btn btn-primary" onclick="goF(4)">CHNA Documentation Chain →</button>
   </div>
 </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════════════
-     F4 — CHNA DOCUMENTATION CHAIN
-══════════════════════════════════════════════════════════════════════ -->
+<!-- ═══ F4 — CHNA DOCUMENTATION CHAIN (INTERACTIVE) ═════════════════════ -->
 <div class="scene-wrap" id="f4">
 <div class="scene-main">
   <div class="scene-tag">Foundation 4 of 5 · CHNA Documentation</div>
-  <h1 class="display">The CHNA <em>Documentation Chain</em></h1>
-  <p class="lead">IRS Form 990 Schedule H requires tax-exempt hospitals to document their Community Health Needs Assessment and implementation strategy. NEMT programs qualify as community benefit — but only if five documentation links are complete and auditable. Each link depends on the one before it.</p>
+  <h1 class="display">The Five-Link<br><em>Documentation Chain</em></h1>
+  <p class="lead">IRS Form 990 Schedule H requires tax-exempt hospitals to document their Community Health Needs Assessment and implementation strategy.<span class="cite" onclick="showCite(9)">9</span> NEMT programs qualify as Community Health Improvement Services under Part I, Line 7e — but only if all five links are complete. Click each link to reveal the specific IRS and FCA consequence of that link being broken.</p>
 
-  <div class="chain-steps">
-    <div class="chain-step">
-      <div class="chain-num">1</div>
+  <div class="chain-progress" id="chainProgress">
+    <div style="font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;">Links confirmed:</div>
+    <div class="chain-progress-bar"><div class="chain-progress-fill" id="chainFill" style="width:0%;"></div></div>
+    <div class="chain-progress-label" id="chainLabel">0 / 5</div>
+  </div>
+
+  <div class="chain-steps" id="chainSteps">
+    <div class="chain-item" id="ci1" onclick="activateChain(1)">
+      <div class="chain-node">1</div>
       <div class="chain-content">
         <div class="chain-title">CHNA identifies transportation as a significant community health need</div>
-        <div class="chain-desc">Supported by data: patient surveys, secondary data (Census ACS no-vehicle rates, HRSA HPSA designation), community input. The need must be documented, not assumed. Aqueduct's CHNA Assessment tab pulls live Census and CDC data to populate this evidence layer.</div>
-        <span class="chain-tag">Aqueduct: CHNA Assessment</span>
+        <div class="chain-short">Supported by data: Census ACS, HRSA designation, community survey. Click to expand.</div>
+        <div class="chain-detail">
+          <p style="margin-bottom:8px;"><strong>What this requires:</strong> Patient surveys with transportation as a cited barrier, secondary data showing no-vehicle household rates from Census ACS, HRSA HPSA designation documentation, and documented community input. The need must be identified — not assumed. Aqueduct's CHNA Assessment tab pulls live Census ACS and CDC PLACES data to populate this evidence layer.</p>
+          <p><strong>If this link is broken:</strong> The entire downstream chain — implementation strategy, Schedule H reporting, Safe Harbor documentation — loses its clinical foundation. A CHNA that does not identify transportation as a need cannot support an NEMT program as community benefit. IRS auditors will look here first.<span class="cite" onclick="showCite(9)">9</span></p>
+        </div>
+        <button class="chain-confirm-btn" onclick="confirmChain(1,event)">✓ Confirm Link 1 — CHNA Identification</button>
       </div>
     </div>
-    <div class="chain-step">
-      <div class="chain-num">2</div>
+    <div class="chain-item" id="ci2" onclick="activateChain(2)">
+      <div class="chain-node">2</div>
       <div class="chain-content">
-        <div class="chain-title">Implementation strategy designates NEMT as a response to that identified need</div>
-        <div class="chain-desc">The CHNA implementation strategy — a separate IRS-required document — must explicitly name NEMT as an intervention, identify the target population, and describe how it addresses the documented transportation barrier. This is the bridge between need and action.</div>
-        <span class="chain-tag">IRS 990 Schedule H, Part V</span>
+        <div class="chain-title">Implementation strategy designates NEMT as the response</div>
+        <div class="chain-short">Filed with IRS as part of 990 Schedule H, Part V. Click to expand.</div>
+        <div class="chain-detail">
+          <p style="margin-bottom:8px;"><strong>What this requires:</strong> A separate IRS-required implementation strategy document that explicitly names NEMT, identifies the target population, and describes the mechanism by which it addresses the identified transportation barrier. This is not your program description — it is a formal regulatory document filed with Schedule H.</p>
+          <p><strong>If this link is broken:</strong> Even with a perfect CHNA, an NEMT program without an implementation strategy cannot claim Schedule H Part I status. The program defaults to Part II — which does not count toward the community benefit total unless outcomes evidence is present.<span class="cite" onclick="showCite(9)">9</span></p>
+        </div>
+        <button class="chain-confirm-btn" onclick="confirmChain(2,event)">✓ Confirm Link 2 — Implementation Strategy</button>
       </div>
     </div>
-    <div class="chain-step">
-      <div class="chain-num">3</div>
+    <div class="chain-item" id="ci3" onclick="activateChain(3)">
+      <div class="chain-node">3</div>
       <div class="chain-content">
-        <div class="chain-title">Program activity is tracked with LMI patient counts, trip volume, and geographic targeting</div>
-        <div class="chain-desc">Operational data must be maintained at the patient level: LMI status documentation, trip logs linked to appointment records, geographic service area confirming alignment with the CHNA target population. The vendor SLA must require complete service logs as a contract term (covered in Module 4).</div>
-        <span class="chain-tag">Schedule H Part I, Line 7e — CHIS</span>
+        <div class="chain-title">Program activity tracked with LMI counts, trip volume, and geographic targeting</div>
+        <div class="chain-short">Patient-level LMI documentation, trip logs linked to appointment records. Click to expand.</div>
+        <div class="chain-detail">
+          <p style="margin-bottom:8px;"><strong>What this requires:</strong> LMI patient status documentation at the individual patient level, not population estimates; trip logs with timestamps linked to appointment records; geographic service area mapping confirming alignment with the CHNA target population. The vendor SLA must require 100% trip log completeness as a contractual term — not a best-effort obligation. Module 4 covers the vendor contract specifications.</p>
+          <p><strong>If this link is broken:</strong> Without patient-level LMI documentation, the Safe Harbor's LMI targeting criterion cannot be confirmed. Without trip logs linked to appointments, the program has no evidence that transportation was delivered for healthcare purposes — the foundational predicate of the Safe Harbor's eligible patient criterion.</p>
+        </div>
+        <button class="chain-confirm-btn" onclick="confirmChain(3,event)">✓ Confirm Link 3 — Operational Tracking</button>
       </div>
     </div>
-    <div class="chain-step">
-      <div class="chain-num">4</div>
+    <div class="chain-item" id="ci4" onclick="activateChain(4)">
+      <div class="chain-node">4</div>
       <div class="chain-content">
         <div class="chain-title">Outcomes measurement connects NEMT activity to health outcomes</div>
-        <div class="chain-desc">No-show rate reduction by payer and reason code; quality measure improvement for enrolled patients; CCM/TCM completion rates. Without outcomes measurement, the program is a cost center. With it, it is a documented community health investment. The Aqueduct ROI model generates this outcomes framework.</div>
-        <span class="chain-tag">Aqueduct: Outcomes Dashboard</span>
+        <div class="chain-short">No-show reduction, GSD/CBP quality measure improvement, CCM completion rates. Click to expand.</div>
+        <div class="chain-detail">
+          <p style="margin-bottom:8px;"><strong>What this requires:</strong> Measured no-show rate reduction by payer and reason code; GSD and CBP quality measure improvement for enrolled patients compared to a matched non-enrolled cohort; CCM and TCM completion rates. These metrics are reported in your quarterly outcomes report (covered in Module 5) and are what distinguish Part I from Part II Schedule H classification.</p>
+          <p><strong>If this link is broken:</strong> Without outcomes measurement, the program cannot be classified as a Community Health Improvement Service under Schedule H Part I. It reports under Part II — Community Building Activities — which generates zero community benefit credit on your Schedule H and weakens the board's ROI argument for program continuation.<span class="cite" onclick="showCite(9)">9</span> The TIGTA 2025 report specifically noted that IRS struggles to validate community benefit claims precisely because outcomes measurement is absent or inadequate.</p>
+        </div>
+        <button class="chain-confirm-btn" onclick="confirmChain(4,event)">✓ Confirm Link 4 — Outcomes Measurement</button>
       </div>
     </div>
-    <div class="chain-step">
-      <div class="chain-num">5</div>
+    <div class="chain-item" id="ci5" onclick="activateChain(5)">
+      <div class="chain-node">5</div>
       <div class="chain-content">
-        <div class="chain-title">Schedule H documentation is complete and defensible to IRS scrutiny</div>
-        <div class="chain-desc">Transportation operating costs are reported under Part I, Line 7e (Community Health Improvement Services) — not Part II, which does not count toward the community benefit total. The distinction between Part I and Part II reporting is the difference between a documented community benefit and an activity with no IRS recognition.<span class="cite" onclick="showCite(4)">4</span></div>
-        <span class="chain-tag">IRS Form 990 Schedule H</span>
+        <div class="chain-title">Schedule H documentation complete and auditable</div>
+        <div class="chain-short">Part I Line 7e — not Part II. IRS auditing 35 hospitals in 2024–2025. Click to expand.</div>
+        <div class="chain-detail">
+          <p style="margin-bottom:8px;"><strong>What this requires:</strong> Reporting transportation program costs under Part I, Line 7e (Community Health Improvement Services) with the four prior links documented and available for audit. The program description, target population, expenditures, and outcome measures must be consistent across all links. Inconsistencies between the CHNA, implementation strategy, operational data, and Schedule H reporting are the primary source of IRS examination findings.</p>
+          <p><strong>If this link is broken:</strong> If any of Links 1–4 cannot be produced in an audit, the examiner will reclassify transportation costs from Part I to Part II — eliminating their community benefit value. With the IRS currently auditing 35 nonprofit hospitals, this is not a theoretical risk.<span class="cite" onclick="showCite(9)">9</span></p>
+        </div>
+        <button class="chain-confirm-btn" onclick="confirmChain(5,event)">✓ Confirm Link 5 — Schedule H Reporting</button>
       </div>
     </div>
   </div>
 
-  <div class="callout callout-gold" style="margin-top:8px;">
-    <div class="c-icon">📊</div>
-    <div class="c-body"><strong>Part I vs. Part II — the critical distinction:</strong> Transportation programs reported under Schedule H Part II (Community Building Activities) do not count toward the community benefit total unless the hospital can demonstrate evidence-based health improvement outcomes. This is precisely why the outcomes measurement in Link 4 is not optional — it determines whether the program generates defensible IRS community benefit credit.</div>
+  <div id="chainComplete" style="display:none;" class="callout callout-green">
+    <div class="c-icon">✅</div>
+    <div class="c-body"><strong>All five links confirmed.</strong> Your documentation chain is complete. When a TJC surveyor, IRS auditor, or OIG investigator asks about the NEMT program, this chain — from CHNA identification through Schedule H reporting — is your answer. Each link must be producible within 48 hours. Use the Aqueduct platform's document generation tab to prepare the package in advance.</div>
   </div>
 
   <div class="nav-row">
-    <button class="btn btn-secondary" onclick="go(3)">← Back</button>
-    <button class="btn btn-primary" onclick="go(5)">Application Scenarios →</button>
+    <button class="btn btn-secondary" onclick="goF(3)">← Back</button>
+    <button class="btn btn-primary" onclick="goF(5)">State Medicaid Risk →</button>
   </div>
 </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════════════
-     F5 — STATE MEDICAID RISK
-══════════════════════════════════════════════════════════════════════ -->
+<!-- ═══ F5 — STATE MEDICAID RISK ═════════════════════════════════════════ -->
 <div class="scene-wrap" id="f5">
 <div class="scene-main">
   <div class="scene-tag">Foundation 5 of 5 · State-Level Risk</div>
-  <h1 class="display">State Medicaid Variation —<br>the <em>Underestimated Risk</em></h1>
-  <p class="lead">Federal frameworks set the floor. State Medicaid agencies set the operational reality. A program that is federally compliant may still face state-level prior authorization requirements, encounter rate restrictions, or documentation mandates that materially change the business case.</p>
+  <h1 class="display">State Medicaid —<br>the <em>Underestimated Variable</em></h1>
+  <p class="lead">Federal frameworks set the floor. State Medicaid agencies set the operational reality. A program that is federally compliant may still face state-level prior authorization requirements, encounter rate restrictions, or MCO contract terms that materially alter the financial model. CMS SMD 23-006 strengthened federal oversight — but enforcement of those standards varies by state.<span class="cite" onclick="showCite(8)">8</span></p>
 
-  <div class="g2">
-    <div class="card card-gold">
-      <div class="pill pill-gold" style="margin-bottom:12px;">⚠ State Variation Risk</div>
-      <div class="section-label" style="margin-bottom:8px;">Common state-level restrictions</div>
-      <ul style="font-size:14px;line-height:1.9;color:var(--ink);padding-left:18px;">
-        <li>Prior authorization requirements for NEMT trips</li>
-        <li>Distance limitations different from federal Safe Harbor</li>
-        <li>Mode restrictions (restricting rideshare vs. dedicated van)</li>
-        <li>Encounter rate carve-outs reducing net revenue</li>
-        <li>MCO contract terms that affect CRA alignment</li>
-      </ul>
-    </div>
-    <div class="card card-green">
-      <div class="pill pill-green" style="margin-bottom:12px;">✓ Regulatory Engagement Strategy</div>
-      <div class="section-label" style="margin-bottom:8px;">Proactive steps before launch</div>
-      <ul style="font-size:14px;line-height:1.9;color:var(--ink);padding-left:18px;">
-        <li>Request a pre-implementation meeting with state Medicaid NEMT director</li>
-        <li>Document the program structure and submit for informal review</li>
-        <li>Join state hospital association NEMT workgroup if available</li>
-        <li>Engage your MCO contract manager to confirm NEMT aligns with contract terms</li>
-        <li>File public comments on proposed prior authorization regulations</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="kpi-grid" style="margin-top:16px;">
-    <div class="kpi purple">
-      <div class="k-label">Federal Safe Harbor</div>
-      <div class="k-val" style="font-size:16px;">Floor</div>
-      <div class="k-hint">42 CFR § 1001.952 — sets minimum national protection</div>
+  <div class="kpi-grid">
+    <div class="kpi teal">
+      <div class="k-label">Federal Floor</div>
+      <div class="k-val" style="font-size:14px;">42 CFR § 431.53</div>
+      <div class="k-hint">Unchanged. States must ensure necessary transportation for Medicaid beneficiaries.<span class="cite" onclick="showCite(10)">10</span></div>
     </div>
     <div class="kpi gold">
-      <div class="k-label">State Medicaid Rules</div>
-      <div class="k-val" style="font-size:16px;">Variable</div>
-      <div class="k-hint">50 different frameworks — research your state before launch</div>
-    </div>
-    <div class="kpi green">
-      <div class="k-label">42 CFR 431.53</div>
-      <div class="k-val" style="font-size:16px;">Mandate</div>
-      <div class="k-hint">States must ensure transportation for Medicaid beneficiaries</div>
+      <div class="k-label">1115 Waiver States</div>
+      <div class="k-val">2+</div>
+      <div class="k-hint">Iowa and Indiana have obtained waivers limiting NEMT — confirm your state's waiver status before launch</div>
     </div>
     <div class="kpi red">
       <div class="k-label">Prior Auth Risk</div>
-      <div class="k-val" style="font-size:16px;">Rising</div>
-      <div class="k-hint">Proposed regulations in several states — monitor actively</div>
+      <div class="k-val">Rising</div>
+      <div class="k-hint">Proposed regulations in multiple states — 48-hr advance notice requirements would reduce same-day mitigation capacity</div>
+    </div>
+    <div class="kpi mod">
+      <div class="k-label">Enrollment Moratorium</div>
+      <div class="k-val">Active</div>
+      <div class="k-hint">Colorado imposed NEMT provider enrollment moratorium through March 2026 due to fraud concerns — check state board</div>
     </div>
   </div>
 
-  <div class="callout callout-purple">
-    <div class="c-icon">🗺️</div>
-    <div class="c-body"><strong>If your state proposes prior authorization requirements:</strong> Prior authorization for NEMT trips would require program redesign — adding a pre-approval workflow for every trip. The financial impact depends on implementation but could reduce the effective mitigation rate by 15–30%. Your regulatory engagement strategy should include submitting public comments during the rulemaking period, citing the transportation access evidence and the patient population impact. A coordinated response through your state hospital association has the greatest influence.</div>
+  <div class="section-label" style="margin-top:24px;">If your state proposes prior authorization — the complete response</div>
+  <div class="card" style="margin-top:8px;">
+    <div class="g2">
+      <div>
+        <div class="pill pill-mod" style="margin-bottom:10px;">📋 Regulatory Engagement</div>
+        <div style="font-size:14px;line-height:1.8;color:var(--ink);">
+          <div style="display:flex;gap:10px;margin-bottom:8px;"><span style="background:var(--mod);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:11px;">1</span><span>Submit detailed public comments during rulemaking with patient access data and LMI population impact analysis — this is the highest-leverage intervention</span></div>
+          <div style="display:flex;gap:10px;margin-bottom:8px;"><span style="background:var(--mod);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:11px;">2</span><span>Engage through the state hospital association for a coordinated multi-system response — individual comments have less impact than coalition submissions</span></div>
+          <div style="display:flex;gap:10px;margin-bottom:8px;"><span style="background:var(--mod);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:11px;">3</span><span>Request a stakeholder meeting with the Medicaid director before comments close</span></div>
+          <div style="display:flex;gap:10px;"><span style="background:var(--mod);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:11px;">4</span><span>Model two financial scenarios for the board: with and without a same-day exception — never present a single scenario during rulemaking</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="pill pill-gold" style="margin-bottom:10px;">📊 Financial Impact of 48-hr Prior Auth</div>
+        <div class="wf-wrap" id="priorAuthWF">
+          <div class="w-row pos vis"><span class="w-label">Base case mitigation rate</span><span class="w-val">50%</span></div>
+          <div class="w-row neg vis"><span class="w-label">Same-day capacity loss (est.)</span><span class="w-val">−15 to −30 pts</span></div>
+          <div class="w-row neg vis"><span class="w-label">Effective mitigation with prior auth</span><span class="w-val">~20–35%</span></div>
+          <div class="w-row tot vis"><span class="w-label">Layer 0 impact (at 25% eff. mitigation)</span><span class="w-val">−$41,000/yr</span></div>
+        </div>
+        <p class="body-text" style="font-size:12px;margin-top:8px;color:var(--muted);">This is the financial case you bring to the rulemaking comment process — not just the patient access argument.</p>
+      </div>
+    </div>
   </div>
 
   <div class="nav-row">
-    <button class="btn btn-secondary" onclick="go(4)">← Back</button>
-    <button class="btn btn-primary" onclick="go(6)">Begin Application Scenarios →</button>
+    <button class="btn btn-secondary" onclick="goF(4)">← Back</button>
+    <button class="btn btn-primary" onclick="enterSim()">Begin Application Scenarios →</button>
   </div>
 </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════════════
-     S1 — SCENARIO: THE BANK QUESTION
-══════════════════════════════════════════════════════════════════════ -->
+<!-- ═══ S1 — THE BANK CONTRIBUTION QUESTION ══════════════════════════════ -->
 <div class="scene-wrap" id="s1">
 <div class="scene-main">
-  <div class="scene-tag">Scenario 1 of 3 · AKS Analysis</div>
-  <h1 class="display">The <em>Bank Contribution</em> Question</h1>
-  <p class="lead">You are the Chief Compliance Officer. Your legal counsel has identified an ambiguity in the AKS Safe Harbor analysis. Apply the regulatory framework to determine the correct response.</p>
+  <div class="scene-tag">Application 1 of 3 · AKS Safe Harbor</div>
+  <h1 class="display">The <em>Bank Contribution</em><br>Compliance Question</h1>
+  <p class="lead">You are the Chief Compliance Officer. Your legal counsel has identified an ambiguity in the AKS Safe Harbor analysis. You have 30 minutes before the board Finance Committee meeting where the CFO plans to present the NEMT program's funding structure. Apply the Safe Harbor framework to determine the correct response.</p>
 
   <div class="vignette">
-    <div class="vignette-label">Compliance Scenario</div>
+    <div class="vignette-label">Compliance Scenario — Meridian Health System</div>
     <div class="vignette-title">The $50,000 Structuring Question</div>
-    <div class="vignette-body">The bank's $50,000 annual contribution is structured as a CRA-qualified community development activity payment. Your legal counsel flags a potential ambiguity: because the bank's branches serve the same patient population as the NEMT program, a regulator could characterize the contribution as remuneration that induces patient referrals to a bank-affiliated financial product. Your CFO asks whether this disqualifies the Safe Harbor protection.</div>
+    <div class="vignette-body">The bank's $50,000 annual contribution is structured as a CRA-qualified community development activity payment. Your legal counsel flags a potential AKS concern: because the bank's branches serve the same patient population as the NEMT program, a regulator could characterize the contribution as remuneration that induces federal healthcare program referrals. The CFO asks whether this disqualifies Safe Harbor protection and whether it needs to be disclosed to the board today.</div>
   </div>
 
-  <div class="q-stem">What is the correct response to the CFO's question about Safe Harbor qualification?</div>
-  <div class="q-options" id="q1opts">
-    <div class="q-opt" onclick="answer(1,'A')">
-      <div class="q-letter">A</div>
-      <div class="q-text">The contribution is automatically disqualified from Safe Harbor protection because any payment from a financial institution to a healthcare provider creates per se AKS risk under the remuneration definition.</div>
-    </div>
-    <div class="q-opt" onclick="answer(1,'B')">
-      <div class="q-letter">B</div>
-      <div class="q-text">Safe Harbor protection depends on the independence of clinical eligibility determination. If eligibility is determined solely by clinical criteria independent of the bank relationship, and the program does not steer patients toward bank products, the risk is materially reduced — but the structure should be reviewed by healthcare legal counsel before proceeding.</div>
-    </div>
-    <div class="q-opt" onclick="answer(1,'C')">
-      <div class="q-letter">C</div>
-      <div class="q-text">The CRA classification of the contribution by the bank's regulator provides Safe Harbor protection automatically, because CRA-qualified activities are exempt from AKS analysis by definition.</div>
-    </div>
-    <div class="q-opt" onclick="answer(1,'D')">
-      <div class="q-letter">D</div>
-      <div class="q-text">The $50,000 threshold is below the OIG's informal materiality threshold for AKS analysis, so no further review is needed.</div>
-    </div>
+  <div class="choice-grid" id="q1choices">
+    <button class="choice-btn" onclick="answer(1,'a')"><span class="opt-letter">A</span>The contribution is automatically disqualified from Safe Harbor protection because any payment from a financial institution to a healthcare provider creates per se AKS risk under the remuneration definition. Disclose the risk to the board and recommend removing the bank contribution from the funding structure entirely.</button>
+    <button class="choice-btn" onclick="answer(1,'b')"><span class="opt-letter">B</span>Safe Harbor protection depends on the independence of clinical eligibility determination — not on the identity of the funder. If eligibility is determined solely by clinical criteria independent of the bank relationship, the contribution has no mechanism to induce referrals. Document this independence explicitly in program governance. The structure requires healthcare counsel review before launch — but this is a documentation and structuring issue, not an automatic disqualification. Disclose the question to the board alongside the governance solution.</button>
+    <button class="choice-btn" onclick="answer(1,'c')"><span class="opt-letter">C</span>The bank's CRA classification by the OCC provides Safe Harbor protection automatically, because CRA-qualified activities are exempt from AKS analysis by regulatory coordination between OCC and OIG.</button>
+    <button class="choice-btn" onclick="answer(1,'d')"><span class="opt-letter">D</span>The $50,000 threshold is below the OIG's informal materiality threshold for AKS analysis, so no further legal review is needed. Proceed with the board presentation without disclosing the counsel's concern.</button>
   </div>
-  <div class="q-feedback" id="q1fb"></div>
+  <div class="feedback-box" id="q1fb"></div>
 
   <div class="xref-row">
     <span class="xref xref-workbook">Workbook: M1.3 — Safe Harbor Decision Matrix</span>
     <span class="xref xref-platform">Aqueduct: CRA Funding Application tab</span>
   </div>
-
   <div class="nav-row">
-    <button class="btn btn-secondary" onclick="go(5)">← Back</button>
-    <button class="btn btn-primary" id="s1next" disabled onclick="go(7)">Next Scenario →</button>
+    <button class="btn btn-secondary" onclick="goF(5)">← Back to Foundation</button>
+    <button class="btn btn-primary" id="q1next" disabled onclick="go(2)">Next Scenario →</button>
   </div>
 </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════════════
-     S2 — SCENARIO: MEDICAID PRIOR AUTH
-══════════════════════════════════════════════════════════════════════ -->
+<!-- ═══ S2 — MEDICAID PRIOR AUTHORIZATION ════════════════════════════════ -->
 <div class="scene-wrap" id="s2">
 <div class="scene-main">
-  <div class="scene-tag">Scenario 2 of 3 · State Regulatory Risk</div>
-  <h1 class="display">The <em>Prior Authorization</em> Proposal</h1>
-  <p class="lead">Your state Medicaid agency has proposed regulations that would require prior authorization for all NEMT trips. The comment period opens in 30 days. Apply the regulatory engagement framework to determine the right response.</p>
+  <div class="scene-tag">Application 2 of 3 · State Regulatory Risk</div>
+  <h1 class="display">The <em>Prior Authorization</em><br>Proposed Rule</h1>
+  <p class="lead">Your state Medicaid agency has published a proposed rule requiring 48-hour advance prior authorization for all NEMT trips. The public comment period opens in seven days. Your CMO has asked you to lead the organization's response. You have the financial model and the behavioral science from Modules 2 and 3. Apply them.</p>
 
   <div class="vignette">
-    <div class="vignette-label">Regulatory Development Scenario</div>
-    <div class="vignette-title">Proposed Prior Authorization Rule — State Medicaid NEMT</div>
-    <div class="vignette-body">The proposed rule would require 48-hour advance prior authorization for all NEMT trips, with exceptions only for urgent care situations. Your program currently schedules same-day and next-day trips for patients with last-minute appointment slots. Your financial model assumes a 50% mitigation rate. Your compliance team estimates prior authorization would reduce effective utilization by 20–35%.</div>
+    <div class="vignette-label">State Regulatory Scenario</div>
+    <div class="vignette-title">Proposed Rule — 48-Hour NEMT Prior Authorization Requirement</div>
+    <div class="vignette-body">The rule would require all NEMT trips to receive prior authorization at least 48 hours before the scheduled appointment. Exceptions exist only for urgent care situations defined by the state agency. Your program currently fulfills same-day and next-day ride requests for patients with last-minute appointment slots — representing an estimated 30% of your trip volume. Your financial model assumes a 50% mitigation rate. Your operations team estimates prior authorization would reduce effective utilization by 20–30% for same-day requests.</div>
   </div>
 
-  <div class="q-stem">What is the most strategically complete response to the proposed prior authorization rule?</div>
-  <div class="q-options" id="q2opts">
-    <div class="q-opt" onclick="answer(2,'A')">
-      <div class="q-letter">A</div>
-      <div class="q-text">Adjust the financial model to reflect the reduced mitigation rate and accept the rule as likely to pass — state Medicaid agencies rarely reverse course on prior authorization proposals once published.</div>
-    </div>
-    <div class="q-opt" onclick="answer(2,'B')">
-      <div class="q-letter">B</div>
-      <div class="q-text">Redesign the scheduling workflow to require 48-hour advance booking for all trips, eliminating same-day and next-day scheduling. This removes the compliance risk at the cost of operational flexibility.</div>
-    </div>
-    <div class="q-opt" onclick="answer(2,'C')">
-      <div class="q-letter">C</div>
-      <div class="q-text">Submit detailed public comments during the rulemaking period citing patient access evidence and the financial impact on LMI populations, engage through the state hospital association for a coordinated response, request a stakeholder meeting with the Medicaid director, and model two post-rule financial scenarios (with and without a same-day exception) to inform your board presentation.</div>
-    </div>
-    <div class="q-opt" onclick="answer(2,'D')">
-      <div class="q-letter">D</div>
-      <div class="q-text">Challenge the proposed rule in federal court on the grounds that it conflicts with the 42 CFR 431.53 mandate requiring states to ensure necessary transportation for Medicaid beneficiaries.</div>
-    </div>
+  <div class="choice-grid" id="q2choices">
+    <button class="choice-btn" onclick="answer(2,'a')"><span class="opt-letter">A</span>Adjust the financial model to reflect a 35% mitigation rate and accept the rule as likely to pass — state Medicaid agencies rarely reverse course on prior authorization proposals. Present the revised model to the board and proceed with program modifications.</button>
+    <button class="choice-btn" onclick="answer(2,'b')"><span class="opt-letter">B</span>Redesign the scheduling workflow immediately to require 48-hour advance booking for all trips, eliminating same-day scheduling entirely. This removes the compliance risk before the rule is finalized.</button>
+    <button class="choice-btn" onclick="answer(2,'c')"><span class="opt-letter">C</span>Submit detailed public comments during the comment period with three evidence-based arguments — the patient access impact on LMI populations, the financial impact on the health system's community benefit program quantified using the Module 2 sensitivity table, and the conflict with CMS SMD 23-006's prohibition on denying NEMT based on prior administrative barriers. Coordinate with the state hospital association for a joint submission. Request a pre-comment stakeholder meeting with the Medicaid director. Model two post-rule financial scenarios for the board — with and without a same-day exception.</button>
+    <button class="choice-btn" onclick="answer(2,'d')"><span class="opt-letter">D</span>Challenge the proposed rule in federal district court as inconsistent with 42 CFR § 431.53's mandate that states ensure necessary transportation, and seek a preliminary injunction before the rule takes effect.</button>
   </div>
-  <div class="q-feedback" id="q2fb"></div>
+  <div class="feedback-box" id="q2fb"></div>
 
   <div class="xref-row">
-    <span class="xref xref-workbook">Workbook: M1.2 — 42 CFR 431.53 · M1 Learner Reflection</span>
-    <span class="xref xref-platform">Aqueduct: CHNA Assessment — regulatory mapping layer</span>
+    <span class="xref xref-workbook">Workbook: M1.6 — State Medicaid Variation</span>
+    <span class="xref xref-m2">Module 2: Mitigation rate sensitivity — $41,000 Layer 0 impact at 25% effective rate</span>
   </div>
-
   <div class="nav-row">
-    <button class="btn btn-secondary" onclick="go(6)">← Back</button>
-    <button class="btn btn-primary" id="s2next" disabled onclick="go(8)">Final Scenario →</button>
+    <button class="btn btn-secondary" onclick="go(1)">← Back</button>
+    <button class="btn btn-primary" id="q2next" disabled onclick="go(3)">Final Scenario →</button>
   </div>
 </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════════════
-     S3 — SCENARIO: TJC SURVEYOR
-══════════════════════════════════════════════════════════════════════ -->
+<!-- ═══ S3 — TJC SURVEYOR ════════════════════════════════════════════════ -->
 <div class="scene-wrap" id="s3">
 <div class="scene-main">
-  <div class="scene-tag">Scenario 3 of 3 · Accreditation Preparation</div>
-  <h1 class="display">The <em>TJC Surveyor</em> Question</h1>
-  <p class="lead">A Joint Commission surveyor asks about your NEMT program during an unannounced survey visit. This is a question about Standard LD.04.03.07 and your community health needs activities. You have two minutes to respond verbally.</p>
+  <div class="scene-tag">Application 3 of 3 · Accreditation Preparedness</div>
+  <h1 class="display">The TJC Surveyor's<br><em>Two Questions</em></h1>
+  <p class="lead">A Joint Commission surveyor is conducting an unannounced visit. She asks you two questions about the NEMT program — one about Standard LD.04.03.07, and one about National Performance Goal 4, effective January 1, 2026. You have two minutes to respond to both. Which response demonstrates complete 2026 accreditation readiness?</p>
 
   <div class="vignette">
-    <div class="vignette-label">Survey Scenario</div>
-    <div class="vignette-title">TJC LD.04.03.07 — Community Health Needs Response</div>
-    <div class="vignette-body">The surveyor's question: <em>"Your CHNA identified transportation as a significant community health barrier. Walk me through how your organization has responded to that finding and what evidence you have that the response is working."</em></div>
+    <div class="vignette-label">TJC Survey Scenario — Combined Standards Question</div>
+    <div class="vignette-title">LD.04.03.07 + NPG Goal 4 EP2</div>
+    <div class="vignette-body">Surveyor: <em>"Your 2024 CHNA identified transportation as a top-three community health barrier. Walk me through how your organization responded to that finding, and then tell me how your NEMT program satisfies National Performance Goal 4's requirement to screen patients for transportation as a health-related social need."</em></div>
   </div>
 
-  <div class="q-stem">Which response best demonstrates LD.04.03.07 compliance and positions the program most favorably for accreditation purposes?</div>
-  <div class="q-options" id="q3opts">
-    <div class="q-opt" onclick="answer(3,'A')">
-      <div class="q-letter">A</div>
-      <div class="q-text">"Our CHNA identified transportation as a barrier and we responded by partnering with a county transit authority for NEMT. We've completed approximately 1,200 trips this year and our patients have responded positively."</div>
-    </div>
-    <div class="q-opt" onclick="answer(3,'B')">
-      <div class="q-letter">B</div>
-      <div class="q-text">"Our 2024 CHNA, supported by Census ACS data showing 14% no-vehicle households and HRSA HPSA designation in our service area, identified transportation as a top-three community health barrier. Our implementation strategy — filed with Schedule H — designated an NEMT program as the primary response. We launched in Q1 with 1,200 trips to date, achieving a 38% reduction in transportation-attributable no-shows among enrolled patients. We track outcomes quarterly and report them in our Schedule H community benefit documentation."</div>
-    </div>
-    <div class="q-opt" onclick="answer(3,'C')">
-      <div class="q-letter">C</div>
-      <div class="q-text">"We have a robust community benefit program that includes transportation services along with several other initiatives addressing SDOH. Our CHNA compliance documentation is available for review in the board office."</div>
-    </div>
-    <div class="q-opt" onclick="answer(3,'D')">
-      <div class="q-letter">D</div>
-      <div class="q-text">"Transportation access is a priority for us. We've partnered with a bank and transit authority and have a multi-year program underway. I'd prefer to connect you with our compliance officer who has the full documentation."</div>
-    </div>
+  <div class="choice-grid" id="q3choices">
+    <button class="choice-btn" onclick="answer(3,'a')"><span class="opt-letter">A</span>"Our CHNA identified transportation as a barrier and we responded by partnering with a county transit authority for NEMT. We've completed over 1,200 trips this year and patient satisfaction scores are strong. As for NPG Goal 4, we have a social determinants screening protocol in our intake workflow."</button>
+    <button class="choice-btn" onclick="answer(3,'b')"><span class="opt-letter">B</span>"Our 2024 CHNA — supported by Census ACS data showing 14% no-vehicle households and HRSA HPSA designation — identified transportation as the number-two community health barrier. Our implementation strategy, filed with Schedule H, designated an NEMT program as the primary response. We launched in Q1 with 1,200 completed trips, achieving a 38% reduction in transportation-attributable no-shows. We track outcomes quarterly and report them under Schedule H Part I, Line 7e. For NPG Goal 4 EP2: our NEMT enrollment workflow incorporates a transportation access screening question at check-out. Patients identified with transportation barriers are immediately offered enrollment. This satisfies EP2's requirement to both identify and link patients to a referral resource — the NEMT program itself."</button>
+    <button class="choice-btn" onclick="answer(3,'c')"><span class="opt-letter">C</span>"We have a robust community benefit program including transportation. Our CHNA compliance documentation and NPG Goal 4 screening protocol are both available for review — I'd like to connect you with our compliance officer who has the complete documentation package ready."</button>
+    <button class="choice-btn" onclick="answer(3,'d')"><span class="opt-letter">D</span>"Transportation access is a priority for our organization. We've built a multi-stakeholder program with a bank and transit authority. For NPG Goal 4 we added a transportation question to our standard SDOH screening — it was implemented in January 2026 in advance of the effective date."</button>
   </div>
-  <div class="q-feedback" id="q3fb"></div>
+  <div class="feedback-box" id="q3fb"></div>
 
   <div class="xref-row">
-    <span class="xref xref-workbook">Workbook: M1.4 — CHNA Documentation Chain · M1 Learner Reflection</span>
+    <span class="xref xref-workbook">Workbook: M1.4 — CHNA Documentation Chain · M1.5 — TJC NPG Goal 4</span>
     <span class="xref xref-platform">Aqueduct: CHNA Assessment → Outcomes Dashboard</span>
-    <span class="xref xref-m2">Links to Module 2: VBC quality earn-back evidence</span>
   </div>
-
   <div class="nav-row">
-    <button class="btn btn-secondary" onclick="go(7)">← Back</button>
-    <button class="btn btn-primary" id="s3next" disabled onclick="go(9)">Review Expert Debrief →</button>
+    <button class="btn btn-secondary" onclick="go(2)">← Back</button>
+    <button class="btn btn-primary" id="q3next" disabled onclick="go(4)">Review Expert Debrief →</button>
   </div>
 </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════════════
-     DEBRIEF
-══════════════════════════════════════════════════════════════════════ -->
+<!-- ═══ DEBRIEF ═══════════════════════════════════════════════════════════ -->
 <div class="scene-wrap" id="s4">
 <div class="scene-main">
   <div class="scene-tag">Module 1 · Expert Debrief</div>
   <h1 class="display">Module 1 <em>Debrief</em></h1>
-  <p class="lead">Review your performance across the three application scenarios. The expert rationale below represents the standard of reasoning expected of a compliance-ready executive preparing to present this program to a board.</p>
+  <p class="lead">Review your performance. The expert rationale below represents the standard of reasoning expected when presenting a compliance-grounded NEMT program to a board and responding to regulatory scrutiny.</p>
 
   <div class="score-ring-wrap">
     <div class="score-ring" id="scoreRing" style="--pct:0;">
@@ -812,62 +942,56 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:10
     </div>
   </div>
   <p style="text-align:center;font-size:14px;color:var(--muted);max-width:560px;margin:0 auto 24px;" id="debriefMsg"></p>
-
   <div id="debriefItems"></div>
 
   <hr class="hr-section"/>
   <div class="section-label">Module 1 Key Takeaways</div>
   <div class="g2" style="margin-top:12px;">
     <div class="card card-navy">
-      <div class="pill pill-purple" style="margin-bottom:10px;">⚖️ Regulatory Architecture</div>
-      <p style="font-size:13px;color:rgba(255,255,255,.8);line-height:1.7;">Programs designed as clinical tools with complete documentation chains are well-positioned. The Safe Harbor is not a checklist to satisfy minimally — it is an all-or-nothing protection that requires all six criteria to be met simultaneously. Partial compliance provides no protection.<span class="cite" onclick="showCite(1)">1</span></p>
+      <div class="pill pill-mod" style="margin-bottom:10px;">⚖️ All-or-Nothing Safe Harbor</div>
+      <p style="font-size:13px;color:rgba(255,255,255,.8);line-height:1.7;">The Safe Harbor is not a spectrum of compliance. Five of six criteria satisfied gives zero protection — the arrangement must stand on its own AKS merits. Clinical eligibility independence is the single most critical governance document for the bank contribution question.<span class="cite" onclick="showCite(4)">4</span></p>
     </div>
     <div class="card card-gold">
-      <div class="pill pill-gold" style="margin-bottom:10px;">📋 CHNA Documentation</div>
-      <p style="font-size:13px;color:var(--ink);line-height:1.7;">The five-link documentation chain — need identification → implementation strategy → operational tracking → outcomes measurement → Schedule H reporting — is the difference between a defensible community benefit and an unprotected revenue vehicle. Each link depends on the one before it.</p>
+      <div class="pill pill-gold" style="margin-bottom:10px;">📋 Documentation Chain = Defense</div>
+      <p style="font-size:13px;color:var(--ink);line-height:1.7;">Each of the five chain links serves a different auditor: Link 1 answers the TJC surveyor, Link 2 answers the IRS examiner, Links 3–4 answer the OIG investigator, and Link 5 is the file that produces all four on demand. With 35 nonprofit hospital audits underway, this chain is not theoretical.<span class="cite" onclick="showCite(9)">9</span></p>
     </div>
     <div class="card card-red">
-      <div class="pill pill-red" style="margin-bottom:10px;">⚠️ FCA Tripwire</div>
-      <p style="font-size:13px;color:var(--ink);line-height:1.7;">CCM/TCM time must be real, threshold-meeting, non-duplicative, and clinical staff time. This tripwire is covered in depth in Module 2. Regulatory compliance in Module 1 is the foundation that makes Module 2's revenue layers accessible.</p>
+      <div class="pill pill-red" style="margin-bottom:10px;">🚨 FCA — $28,619 Per Claim</div>
+      <p style="font-size:13px;color:var(--ink);line-height:1.7;">The Bluestone CCM settlement confirms that care management billing is in DOJ's enforcement crosshairs. The three-part compliance tripwire — real time, non-duplicative, clinical staff only — is the single most important compliance safeguard in Module 2's financial model.<span class="cite" onclick="showCite(2)">2</span><span class="cite" onclick="showCite(3)">3</span></p>
     </div>
-    <div class="card card-green">
-      <div class="pill pill-green" style="margin-bottom:10px;">🗺️ State-Level Vigilance</div>
-      <p style="font-size:13px;color:var(--ink);line-height:1.7;">Federal frameworks set the floor; state Medicaid rules set the operational reality. Proactive regulatory engagement — particularly during comment periods — is the most cost-effective risk mitigation strategy available before program launch.</p>
+    <div class="card card-mod">
+      <div class="pill pill-mod" style="margin-bottom:10px;">🏛️ 2026 Accreditation Shift</div>
+      <p style="font-size:13px;color:var(--ink);line-height:1.7;">NPG Goal 4 EP2 (effective January 1, 2026) moved NEMT from a community health strategy to an accreditation requirement. Hospitals without a documented transportation screening and referral workflow are now non-compliant — not just unrealized in their community benefit potential.<span class="cite" onclick="showCite(5)">5</span></p>
     </div>
   </div>
 
-  <div class="reflect-box" style="margin-top:20px;">
-    <div class="reflect-label">Post-Module Reflection</div>
-    <div class="reflect-title">Before moving to Module 2, consider:</div>
-    <div class="reflect-items">
-      <div class="reflect-item">Your compliance officer asks for a one-page summary of the three documents required before program launch that address AKS Safe Harbor, CHNA implementation strategy, and Schedule H reporting. What are those documents and who owns each one?</div>
-      <div class="reflect-item">A board member asks: "If the OIG were to audit this program, what would be the first document they request?" What is your answer, and do you have it ready?</div>
-      <div class="reflect-item">Module 2 will build the financial case layer by layer. Consider: how does the regulatory compliance architecture in Module 1 change the board's risk assessment of the financial model? In what way is Module 1 the prerequisite for Module 2?</div>
-    </div>
+  <div class="card" style="margin-top:16px;border-color:rgba(109,40,217,.15);">
+    <div class="section-label" style="margin-bottom:10px;">Post-Module Reflection</div>
+    <p class="body-text" style="margin-bottom:10px;">Module 2 will build the four-layer financial model. Before proceeding: consider how the regulatory architecture in Module 1 changes your board's risk assessment of the financial projections. Specifically — at what point does a missing documentation link make a financial projection non-presentable, not just incomplete?</p>
+    <p class="body-text">Also: the Safe Harbor self-assessment you completed in Foundation 3 identified any governance gaps. Who in your organization owns closing each gap before launch? What is the timeline? This is the compliance readiness checklist that should accompany every board presentation of the NEMT program.</p>
   </div>
 
   <hr class="hr-section"/>
-  <div class="section-label">Continue the Program</div>
   <div class="g3" style="margin-top:12px;">
+    <div class="card" style="text-align:center;opacity:.7;cursor:default;">
+      <div style="font-size:24px;margin-bottom:8px;">✓</div>
+      <div style="font-weight:700;color:var(--mod);">Module 1 Complete</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">The Regulatory Imperative</div>
+    </div>
     <div class="card" style="text-align:center;cursor:pointer;" onclick="window.location.href='Aqueduct_Module_2_demo.html'">
-      <div style="font-size:28px;margin-bottom:8px;">📊</div>
-      <div style="font-weight:700;color:var(--navy);margin-bottom:4px;">Module 2</div>
-      <div style="font-size:12px;color:var(--muted);">Revenue Optimization &amp; VBC — the full ROI model</div>
+      <div style="font-size:24px;margin-bottom:8px;">📊</div>
+      <div style="font-weight:700;color:var(--navy);">Module 2 →</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Revenue Optimization &amp; VBC</div>
     </div>
-    <div class="card" style="text-align:center;opacity:.55;">
-      <div style="font-size:28px;margin-bottom:8px;">🤝</div>
-      <div style="font-weight:700;color:var(--navy);margin-bottom:4px;">Module 3</div>
-      <div style="font-size:12px;color:var(--muted);">Patient Engagement &amp; Behavioral Science</div>
-    </div>
-    <div class="card" style="text-align:center;opacity:.55;">
-      <div style="font-size:28px;margin-bottom:8px;">⚙️</div>
-      <div style="font-weight:700;color:var(--navy);margin-bottom:4px;">Modules 4 &amp; 5</div>
-      <div style="font-size:12px;color:var(--muted);">Operations · Sustainability &amp; Future Mandates</div>
+    <div class="card" style="text-align:center;cursor:pointer;" onclick="window.location.href='Module3.html'">
+      <div style="font-size:24px;margin-bottom:8px;">🧠</div>
+      <div style="font-weight:700;color:var(--navy);">Module 3 →</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Patient Engagement &amp; Behavioral Science</div>
     </div>
   </div>
 
   <div class="nav-row">
-    <button class="btn btn-secondary" onclick="go(8)">← Back to Scenarios</button>
+    <button class="btn btn-secondary" onclick="go(3)">← Back</button>
     <button class="btn btn-primary" onclick="window.location.href='Aqueduct_Module_2_demo.html'">Proceed to Module 2 →</button>
   </div>
 </div>
@@ -876,194 +1000,229 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:10
 </div><!-- /sceneContainer -->
 
 <script>
-// ═══ CITATIONS ════════════════════════════════════════════════════════════════
-const CITATIONS = {
-  1: { title:"OIG Safe Harbor — Local Transportation (42 CFR § 1001.952)",
-       body:"The 2016 OIG Final Rule established a safe harbor for non-emergency transportation arrangements that meet all six criteria: eligible entity, eligible patient, no charge to patient, no marketing, no steering, and LMI/HPSA targeting. Partial compliance provides no protection.",
-       meta:"81 FR 88368 · December 7, 2016 · federalregister.gov" },
-  2: { title:"False Claims Act — CCM/TCM Billing",
-       body:"31 U.S.C. § 3729. The FCA imposes treble damages plus per-claim penalties for knowingly submitting false claims to Federal healthcare programs. CCM and TCM billing must reflect genuine, threshold-meeting, non-duplicative clinical staff time to avoid FCA exposure.",
-       meta:"31 U.S.C. § 3729 · CMS MLN CCM/TCM billing guidance" },
-  3: { title:"42 CFR 431.53 — Medicaid Transportation Requirement",
-       body:"States must ensure necessary transportation for Medicaid beneficiaries to and from providers. This federal mandate is the legal foundation for Medicaid NEMT and defines the state obligation — though implementation varies significantly across states.",
-       meta:"42 CFR 431.53 · CMS State Medicaid Director Letter 12-001" },
-  4: { title:"IRS Form 990 Schedule H — Community Health Improvement Services",
-       body:"Transportation programs operating in response to CHNA-identified needs are reported under Part I, Line 7e (Community Health Improvement Services) — not Part II, which does not count toward the community benefit total. The distinction turns on the quality of documentation and outcomes evidence.",
-       meta:"IRS Form 990 Schedule H instructions · IRS Publication 4837" }
+// ── CITATIONS ─────────────────────────────────────────────────────────────
+var CITES = {
+  1:  { title:'OIG Anti-Kickback Statute — 42 U.S.C. § 1320a-7b(b)',
+        body:'The AKS prohibits knowingly and willfully offering, paying, soliciting, or receiving any remuneration to induce or reward referrals of items or services covered by a Federal health care program. "Remuneration" is broadly interpreted to include anything of value — including free transportation. The key analytical question is whether the arrangement has the potential to influence referrals.',
+        meta:'42 U.S.C. § 1320a-7b(b) · OIG Compliance Program Guidance for Hospitals (2005) · OIG Advisory Opinion resources: oig.hhs.gov' },
+  2:  { title:'DOJ FCA Enforcement FY2025 + Bluestone CCM Settlement',
+        body:'DOJ recovered $6.8 billion in FCA settlements and judgments in FY2025, with $5.7 billion from healthcare fraud. United States ex rel. Loscalzo v. Bluestone Physician Services (M.D. Fla., settled June 2024, ~$15M) was the first major FCA settlement specifically targeting Chronic Care Management billing — providers billed for time that did not meet thresholds and upcoded domiciliary visits.',
+        meta:'DOJ Press Release, Nov 2025: justice.gov/opa/pr/false-claims-act-settlements-and-judgments-exceed-68b-fiscal-year-2025 · Sidley FCA Blog, June 2024' },
+  3:  { title:'False Claims Act — 31 U.S.C. § 3729 · 2025 Penalty Amounts',
+        body:'The FCA imposes treble damages plus civil penalties of $14,308–$28,619 per false claim (adjusted July 3, 2025 per 90 FR 29445). A single physician billing CCM for 100 patients per month without meeting time thresholds for 12 months faces potential exposure of $14,308–$28,619 × 1,200 claims before trebling. DOJ established a new FCA Working Group in July 2025 prioritizing healthcare fraud.',
+        meta:'31 U.S.C. § 3729 · 28 CFR § 85.5 · "Civil Monetary Penalties Inflation Adjustments for 2025," 90 FR 29445 (July 3, 2025)' },
+  4:  { title:'OIG Safe Harbor — Local Transportation · 42 CFR § 1001.952(bb)',
+        body:'Established by 81 FR 88368 (December 7, 2016); amended by 85 FR 77684 (December 2, 2020), effective January 19, 2021. The 2020 amendment expanded the rural distance limit from 50 to 75 miles and eliminated the distance cap for discharge-to-home transportation. No amendments since January 2021. No OIG advisory opinions since 2022 address provider-arranged NEMT. All six criteria must be satisfied simultaneously — partial compliance provides no protection.',
+        meta:'42 CFR § 1001.952(bb) · ecfr.gov/current/title-42/chapter-V/subchapter-B/part-1001/subpart-C/section-1001.952' },
+  5:  { title:'TJC National Performance Goal 4 EP2 — Effective January 1, 2026',
+        body:'NPG Goal 4: "The hospital prioritizes excellent health outcomes for all." Element of Performance 2 explicitly requires screening patients for health-related social needs and lists "access to transportation" as an enumerated example. Formerly NPSG.16.01.01 (effective July 1, 2023); reorganized into NPGs effective January 1, 2026. R3 Report Issue 38 (December 20, 2022; updated December 3, 2025) provides the authoritative rationale.',
+        meta:'The Joint Commission · NPG Goal 4 EP2 · R3 Report Issue 38 · jointcommission.org' },
+  6:  { title:'TJC Standard LD.04.03.07 — Community Health Needs Assessment',
+        body:'Leadership standard requiring hospital leadership to take responsibility for the organization\'s activities related to community health needs assessment and implementation strategy. Unchanged and active as of March 2026. Pairs with NPG Goal 4 EP2 for NEMT program documentation: LD.04.03.07 addresses the CHNA and implementation strategy; NPG Goal 4 addresses the patient-level SDOH screening and referral.',
+        meta:'The Joint Commission · Hospital Accreditation Program · Standard LD.04.03.07 · e-dition.jcrinc.com' },
+  7:  { title:'NCQA HEDIS MY 2026 — Measure Updates',
+        body:'Three key measures renamed or restructured since 2022: (1) HbA1c Poor Control (HBD) → GSD (Glycemic Status Assessment for Patients With Diabetes), effective MY 2024; now accepts CGM-derived Glucose Management Indicator. (2) CBP (Controlling High Blood Pressure) joined by BPC-E (Blood Pressure Control, ECDS-only), introduced MY 2025. (3) COL (Colorectal Cancer Screening) → COL-E, ECDS-only effective MY 2024; eligible ages 45–75.',
+        meta:'NCQA · HEDIS MY 2026 Technical Specifications · ncqa.org/hedis/measures/' },
+  8:  { title:'CMS State Medicaid Director Letter SMD 23-006 (September 28, 2023)',
+        body:'Most comprehensive federal guidance ever issued on Medicaid NEMT. Implements Consolidated Appropriations Act 2021 Section 209 statutory codification of NEMT. Adds: driver qualification requirements (valid license, drug-law compliance, background check disclosure), wait-time standards, TNC authorization framework, and explicit prohibition on denying NEMT based on beneficiary prior no-shows. States must incorporate into MCO contracts at next renewal.',
+        meta:'CMS SMD 23-006 · September 28, 2023 · medicaid.gov/federal-policy-guidance/downloads/smd23006.pdf' },
+  9:  { title:'IRS Form 990 Schedule H — 2025 Instructions',
+        body:'Transportation under Part I, Line 7e (Community Health Improvement Services — CHIS) counts toward community benefit; Part II (Community Building Activities) does not unless outcomes evidence is present. IRS announced audits of 35 nonprofit hospitals in 2024. May 2025 TIGTA report (2025-100-019) found examination referrals via the CBAR process dropped 98% from FY2022 to FY2024 and recommended Congress clarify the community benefit standard.',
+        meta:'IRS Instructions for Schedule H (Form 990) 2025 · Cat. No. 51526B, October 2, 2025 · irs.gov/pub/irs-pdf/i990sh.pdf' },
+  10: { title:'42 CFR § 431.53 — Assurance of Transportation',
+        body:'States must ensure necessary transportation for Medicaid beneficiaries to and from providers. Last amended June 30, 2009 (74 FR 31195). States that have obtained 1115 waivers (Iowa, Indiana) may have different operational requirements. Colorado imposed an NEMT provider enrollment moratorium through March 2026 due to Medicaid fraud concerns. Confirm your state\'s current waiver status and MCO contract requirements before program launch.',
+        meta:'42 CFR § 431.53 · ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-431/subpart-B/section-431.53' },
 };
 
-function showCite(n) {
-  const c = CITATIONS[n];
-  if (!c) return;
-  document.getElementById('cpTitle').textContent = c.title;
-  document.getElementById('cpBody').textContent = c.body;
-  document.getElementById('cpMeta').textContent = c.meta;
-  document.getElementById('citePanel').classList.add('open');
-}
-function closeCite() { document.getElementById('citePanel').classList.remove('open'); }
+function showCite(n){ var d=CITES[n]; if(!d) return; document.getElementById('cpTitle').textContent=d.title; document.getElementById('cpBody').textContent=d.body; document.getElementById('cpMeta').textContent=d.meta; document.getElementById('citePanel').classList.add('show'); }
+function closeCite(){ document.getElementById('citePanel').classList.remove('show'); }
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeCite(); });
 
-// ═══ SCENE NAVIGATION ════════════════════════════════════════════════════════
-const SCENE_MAP = { 1:'f1', 2:'f2', 3:'f3', 4:'f4', 5:'f5', 6:'s1', 7:'s2', 8:'s3', 9:'s4' };
-const F_SCENES = [1,2,3,4,5];
-const S_SCENES = [6,7,8,9];
-let currentScene = 1;
+// ── STATE ─────────────────────────────────────────────────────────────────
+var currentF=1, inSim=false, currentS=1, score=0;
+var TOTAL_Q=3, answers={};
+var F_LABELS=['Design Principle','Frameworks','Safe Harbor Tool','CHNA Chain','State Risk'];
+var S_LABELS=['Bank Question','Prior Auth','TJC Surveyor','Debrief'];
 
-function go(n) {
-  document.querySelectorAll('.scene-wrap').forEach(s => s.classList.remove('active'));
-  const id = SCENE_MAP[n];
-  if (id) {
-    document.getElementById(id).classList.add('active');
-    window.scrollTo(0,0);
-    currentScene = n;
-    updateProgress();
-  }
-}
-
-// ═══ PROGRESS DOTS ════════════════════════════════════════════════════════════
-const F_LABELS = ['Design Principle','Frameworks','Safe Harbor','CHNA Chain','State Risk'];
-const S_LABELS = ['Bank Question','Prior Auth','TJC Surveyor','Debrief'];
-
-function buildDots() {
-  const p1 = document.getElementById('p1Dots');
-  const p2 = document.getElementById('p2Dots');
-  p1.innerHTML = F_LABELS.map((l,i) =>
-    `<div class="prog-dot" id="pd${i+1}" data-label="${l}" onclick="go(${i+1})">${i+1}</div>`
-  ).join('');
-  p2.innerHTML = S_LABELS.map((l,i) =>
-    `<div class="prog-dot" id="pd${i+6}" data-label="${l}" onclick="if(sceneUnlocked(${i+6}))go(${i+6})">${i+1}</div>`
-  ).join('');
-}
-
-function sceneUnlocked(n) {
-  if (n <= 6) return true;
-  if (n === 7) return answers[1] !== null;
-  if (n === 8) return answers[2] !== null;
-  if (n === 9) return answers[3] !== null;
-  return false;
-}
-
-function updateProgress() {
-  for (let i=1; i<=9; i++) {
-    const dot = document.getElementById('pd'+i);
-    if (!dot) continue;
-    dot.classList.remove('active','done');
-    if (i === currentScene) dot.classList.add('active');
-    else if (i < currentScene) dot.classList.add('done');
-  }
-  const inSim = currentScene >= 6;
-  document.getElementById('phase2Nav').style.opacity = inSim ? '1' : '.4';
-  const pill = document.getElementById('phasePill');
-  pill.textContent = inSim ? 'Application' : 'Foundation';
-  pill.className = 'prog-phase-pill ' + (inSim ? 'simulation' : 'foundation');
-  const score = Object.values(answers).filter(a => a === 'correct').length;
-  document.getElementById('progScore').textContent = `Score: ${score} / 3`;
-}
-
-// ═══ ANSWERS ══════════════════════════════════════════════════════════════════
-const answers = { 1: null, 2: null, 3: null };
-const CORRECT = { 1: 'B', 2: 'C', 3: 'B' };
-const FEEDBACK = {
-  1: {
-    B: `<strong>✓ Correct.</strong> Safe Harbor protection depends entirely on the independence of clinical eligibility determination. The key question is whether eligibility is determined by clinical criteria — not by the patient's banking relationship or the bank's referral interest. Document this independence explicitly in program governance: the clinical eligibility criteria must be defined, applied, and audited without input from the bank. The bank's CRA contribution must be structured as a community development activity with no volume-linked payment mechanism. Healthcare legal counsel review before launch is not optional — it is the minimum standard of care for a program at this risk level.`,
-    A: `<strong>✗ Incorrect.</strong> AKS does not automatically disqualify financial institution contributions to healthcare programs. The question is whether the contribution constitutes remuneration that induces or rewards federal program referrals — and that analysis depends on the specific structure, not the identity of the contributor. CRA-qualified activities from banks have been successfully structured as non-AKS-implicating community development activities. The correct answer is B.`,
-    C: `<strong>✗ Incorrect.</strong> CRA classification by a bank regulator provides no AKS protection. These are entirely separate regulatory frameworks administered by different agencies. An activity that qualifies for CRA credit under OCC regulations may still implicate AKS under OIG analysis. The correct answer is B.`,
-    D: `<strong>✗ Incorrect.</strong> OIG has not established a formal materiality threshold below which AKS analysis does not apply. The $50,000 amount is significant, and the structuring question raised by counsel is substantive and must be addressed. The correct answer is B.`
-  },
-  2: {
-    C: `<strong>✓ Correct.</strong> The complete response addresses every dimension of the challenge: regulatory engagement during the comment period (where influence is greatest), coalition building through the hospital association (which amplifies impact), stakeholder dialogue with decision-makers, and internal scenario modeling (which ensures the board has the full picture regardless of outcome). This is the standard of a proactive compliance function. Health systems that engage the regulatory process rather than simply adapting to its outputs have materially influenced NEMT prior authorization policy in several states.`,
-    A: `<strong>✗ Incorrect.</strong> State Medicaid agencies do reverse course during rulemaking — particularly when healthcare providers submit well-documented public comments demonstrating patient access harm. Passive acceptance of a proposed rule without engagement is a strategic failure. The correct answer is C.`,
-    B: `<strong>✗ Incorrect.</strong> Redesigning operations to comply with a proposed rule before it is final eliminates the program's leverage in the rulemaking process and may not be necessary if the rule is modified or withdrawn. Additionally, eliminating same-day scheduling reduces the program's clinical effectiveness for a significant patient population. The correct answer is C.`,
-    D: `<strong>✗ Incorrect.</strong> Federal litigation challenging a state Medicaid proposed rule is a last resort — not an appropriate first response to a comment period opening. The 42 CFR 431.53 mandate provides a legal basis for challenging a rule that would effectively eliminate transportation access, but regulatory engagement during the rulemaking process is both faster and less costly. The correct answer is C.`
-  },
-  3: {
-    B: `<strong>✓ Correct.</strong> Response B demonstrates LD.04.03.07 compliance at the highest level because it traces the complete chain: documented need (Census data and HRSA designation) → implementation strategy (filed with Schedule H) → operational activity (trip volume) → measured outcomes (38% no-show reduction) → reporting mechanism (Schedule H community benefit documentation). A TJC surveyor is looking for exactly this chain — the connection between identified need and measured response. Responses that mention the program without demonstrating outcomes measurement, or that defer to documentation rather than articulating the chain verbally, are less effective.`,
-    A: `<strong>✗ Incorrect.</strong> Response A provides activity data (trip volume, patient sentiment) without demonstrating the connection to the CHNA-identified need or measuring outcomes against that need. LD.04.03.07 requires evidence that the organization responded to its identified needs — and that the response is working. The correct answer is B.`,
-    C: `<strong>✗ Incorrect.</strong> Response C is generic and does not specifically address transportation as a documented need or trace the response chain. Referring to documentation in the board office rather than knowing the program's metrics demonstrates insufficient preparation for a TJC survey. The correct answer is B.`,
-    D: `<strong>✗ Incorrect.</strong> Deferring to the compliance officer is an appropriate escalation in genuinely complex situations — but a question about your own NEMT program's connection to your CHNA is not one of those situations. The CMO or VP of Community Health should be able to articulate this chain directly. Deferral signals to the surveyor that the program lacks integrated leadership ownership. The correct answer is B.`
-  }
+// ── SAFE HARBOR TOOL ──────────────────────────────────────────────────────
+var shState={1:null,2:null,3:null,4:null,5:null,6:null};
+var SH_CONTENT={
+  1:{ met:'Your 450-bed health system qualifies as an eligible entity under 42 CFR § 1001.952(bb). Hospitals, FQHCs, and certain physician practices are explicitly covered. Document your entity type in the program governance file.', gov:'Confirm your entity type with healthcare legal counsel — some physician group structures may not qualify directly. If your NEMT program operates through a joint venture or management services organization, the eligible entity analysis applies to the specific contracting entity.', fail:'If your entity type does not qualify, the local transportation safe harbor does not apply. Analyze alternative protections, including the patient engagement safe harbor at 42 CFR § 1001.952(hh), which permits in-kind transportation subject to a $500 annual per-patient cap.' },
+  2:{ met:'All trips are linked to pre-scheduled appointments in your appointment management system. By design, this criterion is satisfied at the program architecture level — no trip can be scheduled without a corresponding appointment. Document this linkage in your vendor contract and SLA.', gov:'If any trips are offered for non-appointment purposes (wellness checks, pharmacy pickups, social visits), those trips do not qualify for Safe Harbor protection. Segment your trip types and apply the Safe Harbor only to appointment-linked trips. Non-appointment trips require separate legal analysis.', fail:'Trips without a pre-scheduled appointment — including walk-in visits or ED transports — do not qualify for this Safe Harbor. Establish an appointment linkage requirement as a prerequisite for any trip booking. Every trip must be traceable to a scheduled appointment record.' },
+  3:{ met:'Patient cost is zero. Your program absorbs the full trip cost, including the vendor fee and overhead. The bank\'s CRA contribution reduces your net cost but does not affect the patient\'s cost, which remains zero. Document that no patient cost-sharing exists in the program governance file.', gov:'Confirm that your billing system has no mechanism to bill any portion of trip costs to a patient\'s federal health care program benefit. Even inadvertent billing — for example, through an MSO that bundles transportation with other billable services — would fail this criterion.', fail:'Any patient charge — even a nominal co-payment — violates this criterion and eliminates Safe Harbor protection for all trips. Remove patient cost-sharing immediately and confirm with your billing department that no transportation charges appear on any patient account.' },
+  4:{ met:'Driver scripts contain no marketing language or references to other health system services. All patient-facing communications have been reviewed by compliance. Maintain a compliance sign-off log for every script version. Any script modification requires a new compliance review before deployment.', gov:'Specific governance required: (1) all driver communications scripted and compliance-reviewed; (2) no driver authorized to describe health system services or specialty programs; (3) patient enrollment scripts contain no retention language. The Module 3 script framework addresses this in detail. Add this to your compliance audit calendar quarterly.', fail:'Marketing language in any patient-facing communication — driver conversations, enrollment scripts, reminder texts — violates this criterion and creates Safe Harbor exposure for the entire program. Review all communications immediately and implement compliance review before any patient contact.' },
+  5:{ met:'Transportation is offered based on clinical eligibility criteria, not on the patient\'s selection of any specific service, specialist, or facility. Clinical eligibility is determined independently of the bank relationship. Document this independence: the eligibility criteria are defined by the clinical team, not by the bank or vendor, and applied without input from either.', gov:'The key governance requirement is documented independence of the eligibility determination. Create a signed attestation that the bank has no input into eligibility criteria, patient selection, or trip authorization. Have healthcare counsel review the bank contribution agreement to confirm no volume-linked payment mechanism exists.', fail:'If transportation is conditioned on the patient using a specific service, physician, or pharmacy — explicitly or through program design — this criterion fails and Safe Harbor protection is eliminated. Redesign the eligibility criteria to be service-agnostic immediately.' },
+  6:{ met:'Your 90% LMI patient share and HRSA HPSA designation represent the strongest possible LMI/HPSA profile under the Safe Harbor. This level of LMI concentration, documented with Census ACS data and HRSA designation records, positions the program at the maximum protection level the Safe Harbor offers.', gov:'Ensure your LMI documentation uses the correct data sources: Census ACS household income data, HRSA designation letter, and program enrollment data showing patient-level LMI status. Annual refresh of the Census ACS data is recommended. If your LMI share is between 50–75%, the Safe Harbor protection is still available but less robust — increase documentation rigor accordingly.', fail:'If your LMI documentation is unavailable or your patient population does not meet the LMI threshold, you lose the strongest Safe Harbor protection layer. Commission a patient population analysis using Census ACS data and HRSA designation records before proceeding with the program.' }
 };
 
-function answer(q, opt) {
-  if (answers[q] !== null) return;
-  answers[q] = (opt === CORRECT[q]) ? 'correct' : 'incorrect';
+function setSH(n, status, btn) {
+  shState[n] = status;
+  var el = document.getElementById('shc'+n);
+  el.className = 'sh-criterion ' + status;
+  el.querySelectorAll('.sh-btn').forEach(function(b){ b.classList.remove('sel'); });
+  btn.classList.add('sel');
+  document.getElementById('shx'+n).textContent = SH_CONTENT[n][status] || '';
+  updateSHScore();
+}
 
-  document.querySelectorAll(`#q${q}opts .q-opt`).forEach(el => {
-    const letter = el.querySelector('.q-letter').textContent;
-    if (letter === CORRECT[q]) el.classList.add('revealed-correct');
-    else if (letter === opt && opt !== CORRECT[q]) el.classList.add('incorrect');
-    else el.style.opacity = '.45';
-    el.style.pointerEvents = 'none';
+function updateSHScore() {
+  var met=0, gov=0, fail=0;
+  for(var i=1;i<=6;i++){
+    if(shState[i]==='met') met++;
+    else if(shState[i]==='gov') gov++;
+    else if(shState[i]==='fail') fail++;
+  }
+  var answered = met+gov+fail;
+  var pct = Math.round((met/6)*100);
+  document.getElementById('shRing').style.setProperty('--shpct', pct);
+  document.getElementById('shScoreNum').textContent = met+'/6';
+  var t = document.getElementById('shVerdictTitle');
+  var s = document.getElementById('shVerdictSub');
+  if(answered===0){ t.textContent='Assess each criterion to generate your compliance profile'; s.textContent='All six criteria must be Met to qualify for Safe Harbor protection.'; return; }
+  if(fail>0){ t.textContent='⚠ Safe Harbor protection eliminated — '+fail+' criterion'+(fail>1?'a':'') +' failing'; t.style.color='var(--red)'; s.textContent='A single failing criterion eliminates all Safe Harbor protection. Address the failing criteria before program launch — the program must stand on its own AKS merits until resolved.'; }
+  else if(met===6){ t.textContent='✓ All six criteria met — Safe Harbor protection available'; t.style.color='var(--green)'; s.textContent='Your program structure qualifies for Safe Harbor protection. Maintain this assessment as a living document — any structural change requires re-assessment. Legal counsel review remains required before launch.'; }
+  else { t.textContent = met+' of 6 criteria met · '+gov+' require governance action'; t.style.color='var(--gold)'; s.textContent='Safe Harbor protection is conditional. Resolve all governance-flagged criteria before presenting the program structure to the board. Each "Requires Governance" item should have an owner and a deadline.'; }
+}
+
+// ── CHNA CHAIN ────────────────────────────────────────────────────────────
+var chainConfirmed = {};
+function activateChain(n) {
+  document.querySelectorAll('.chain-item').forEach(function(el){ el.classList.remove('active'); });
+  document.getElementById('ci'+n).classList.add('active');
+}
+function confirmChain(n, e) {
+  e.stopPropagation();
+  chainConfirmed[n] = true;
+  var el = document.getElementById('ci'+n);
+  el.classList.remove('active');
+  el.classList.add('confirmed');
+  var count = Object.keys(chainConfirmed).length;
+  var pct = Math.round(count/5*100);
+  document.getElementById('chainFill').style.width = pct+'%';
+  document.getElementById('chainLabel').textContent = count+' / 5';
+  if(count===5){ document.getElementById('chainComplete').style.display='flex'; }
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────
+function goF(n){ document.getElementById('f'+currentF).classList.remove('active'); currentF=n; document.getElementById('f'+n).classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); initProgress(); }
+function enterSim(){ document.getElementById('f'+currentF).classList.remove('active'); inSim=true; currentS=1; document.getElementById('s1').classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); initProgress(); }
+function go(n){ document.getElementById('s'+currentS).classList.remove('active'); currentS=n; document.getElementById('s'+n).classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); if(n===4) renderDebrief(); initProgress(); }
+
+// ── PROGRESS DOTS ─────────────────────────────────────────────────────────
+function initProgress(){
+  var p1=document.getElementById('p1Dots'); p1.innerHTML='';
+  F_LABELS.forEach(function(lbl,i){
+    var d=document.createElement('div'); var fi=i+1;
+    var isActive=!inSim&&fi===currentF, isDone=!inSim?fi<currentF:true;
+    d.className='prog-dot'+(isActive?' active':'')+(isDone&&!isActive?' done':'');
+    d.textContent=fi; d.setAttribute('data-label',lbl);
+    d.addEventListener('click',function(){ if(!inSim) goF(fi); });
+    p1.appendChild(d);
   });
-
-  const fb = document.getElementById(`q${q}fb`);
-  fb.innerHTML = FEEDBACK[q][opt];
-  fb.className = 'q-feedback show ' + (answers[q] === 'correct' ? 'fb-correct' : 'fb-incorrect');
-
-  const nextBtn = document.getElementById(`s${q}next`);
-  if (nextBtn) nextBtn.disabled = false;
-
-  updateProgress();
-  if (q === 3) buildDebrief();
+  var p2=document.getElementById('p2Dots'); p2.innerHTML='';
+  S_LABELS.forEach(function(lbl,i){
+    var d=document.createElement('div'); var si=i+1;
+    var isActive=inSim&&si===currentS, isDone=inSim&&si<currentS;
+    var locked=!inSim;
+    d.className='prog-dot'+(isActive?' active':'')+(isDone?' done':'')+(locked?' locked':'');
+    d.textContent=si; d.setAttribute('data-label',lbl);
+    d.addEventListener('click',function(){ if(inSim&&si<=currentS) go(si); });
+    p2.appendChild(d);
+  });
+  document.getElementById('phase2Block').style.opacity=inSim?'1':'.4';
+  var pill=document.getElementById('phasePill');
+  pill.textContent=inSim?'Application':'Foundation';
+  pill.className='prog-phase-pill '+(inSim?'simulation':'foundation');
+  document.getElementById('progScore').textContent='Score: '+score+' / '+TOTAL_Q;
 }
 
-// ═══ DEBRIEF ══════════════════════════════════════════════════════════════════
-const Q_TITLES = {
-  1: 'Scenario 1 — The Bank Contribution Question (AKS Safe Harbor)',
-  2: 'Scenario 2 — The Prior Authorization Proposal (State Regulatory Risk)',
-  3: 'Scenario 3 — The TJC Surveyor Question (Accreditation Preparation)'
-};
-const CORRECT_TEXT = {
-  1: 'B — Safe Harbor protection depends on independence of clinical eligibility determination; requires healthcare legal counsel review.',
-  2: 'C — Submit public comments, engage through hospital association, request stakeholder meeting, model post-rule financial scenarios.',
-  3: 'B — Trace the complete chain: documented need → implementation strategy → operational activity → measured outcomes → Schedule H reporting.'
-};
-const EXPERT = {
-  1: 'The independence of clinical eligibility determination is the structural safeguard that separates a well-protected program from an AKS-exposed one. No amount of CRA documentation substitutes for this independence.',
-  2: 'Proactive regulatory engagement during the comment period is the highest-leverage intervention available. Health systems that engage early — with patient access data and financial impact modeling — have materially influenced NEMT prior authorization policy at the state level.',
-  3: 'TJC surveyors are looking for a chain, not a description. Every element of response B traces from documented need to measured outcomes — which is the evidence that the organization is not just compliant with the standard but has genuinely responded to its community.'
+// ── TABS ──────────────────────────────────────────────────────────────────
+function switchTab(ns, id, btn){
+  ['aks','fca','tjc','med'].forEach(function(t){ var el=document.getElementById(ns+'-'+t); if(el) el.classList.remove('active'); });
+  document.getElementById(ns+'-'+id).classList.add('active');
+  btn.closest('.tab-bar').querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+}
+
+// ── SCORED DECISIONS ──────────────────────────────────────────────────────
+var Q = {
+  1:{ correct:'b', feedback:{
+    a:{ ok:false, title:'✗ Per se AKS risk does not attach based on funder identity',
+        body:'AKS does not automatically disqualify bank contributions to healthcare programs. The analysis turns on whether the specific arrangement has the potential to induce referrals — not on who the contributor is. CRA-qualified community development activities from banks have been successfully structured without AKS exposure when clinical eligibility determination is documented as independent. The correct response identifies the governance solution, not automatic disqualification. Recommending removal of the bank contribution without exhausting the governance analysis prematurely eliminates $50,000 in annual program funding.' },
+    b:{ ok:true, title:'✓ Correct — Governance solution, not disqualification',
+        body:'The independence of clinical eligibility determination is the structural safeguard that separates a well-protected program from an AKS-exposed one. If eligibility is defined by clinical criteria — two or more chronic conditions, documented transportation barrier, LMI status — and applied by the clinical team without input from the bank, the bank contribution has no mechanism to induce referrals. The key documents required: (1) signed attestation that the bank has no role in eligibility criteria or patient selection; (2) governance structure showing the clinical team\'s independence; (3) bank contribution agreement reviewed by healthcare counsel confirming no volume-linked payment. Disclosing the question to the board alongside the governance solution — rather than creating alarm without resolution — is the mark of a compliance function that adds value rather than creating friction.' },
+    c:{ ok:false, title:'✗ OCC CRA classification provides no AKS protection',
+        body:'These are entirely separate regulatory frameworks enforced by different agencies. A bank activity that qualifies for CRA credit under OCC examination does not thereby satisfy OIG\'s AKS Safe Harbor analysis. The OCC and OIG have no regulatory coordination that creates cross-framework protection. This is a fundamental error that would significantly underestimate the program\'s regulatory exposure if presented to the board as a compliance position.' },
+    d:{ ok:false, title:'✗ No OIG materiality threshold eliminates AKS analysis',
+        body:'The OIG has not established a formal materiality threshold below which AKS analysis does not apply. The $50,000 amount is material — it represents a substantial annual payment, and the structuring question raised by counsel is substantive and requires a legal opinion. Proceeding to a board presentation without disclosing a flagged legal concern would violate the compliance officer\'s duty to the board and could constitute a breach of fiduciary duty if a subsequent enforcement action reveals the concern was known and not disclosed.' }
+  }},
+  2:{ correct:'c', feedback:{
+    a:{ ok:false, title:'✗ Passive acceptance without engagement is a strategic failure',
+        body:'State Medicaid agencies do reverse course during rulemaking — particularly when healthcare providers submit well-documented public comments demonstrating patient access harm. CMS SMD 23-006\'s prohibition on denying NEMT based on prior administrative barriers creates a federal hook for challenging a rule that effectively imposes administrative barriers. A compliance-oriented VP of Community Health who accepts a proposed rule without engaging the process is not managing regulatory risk — they are deferring it to a more expensive resolution. Additionally, adjusting the financial model before the comment period closes signals to the board that the executive team has already conceded — reducing leverage in any subsequent regulatory engagement.' },
+    b:{ ok:false, title:'✗ Pre-emptive workflow redesign eliminates your regulatory leverage',
+        body:'Redesigning operations to comply with a proposed rule before it is final — and before the comment period has even opened — eliminates the health system\'s standing as a stakeholder with a concrete operational interest in the outcome. A stakeholder who has already adapted has a weaker argument that the rule causes harm. Additionally, eliminating same-day scheduling destroys the program\'s ability to address the Opportunity — Physical barriers identified in Module 3, which would reduce the mitigation rate even if the rule does not pass.' },
+    c:{ ok:true, title:'✓ Correct — Complete regulatory engagement with financial evidence',
+        body:'Response C addresses every dimension of the challenge simultaneously. The public comment submission with three distinct evidence arguments — patient access, financial impact quantified from the Module 2 sensitivity table, and the CMS SMD 23-006 federal hook — is maximally persuasive because it combines narrative and numbers. The state hospital association coordination amplifies the submission\'s weight. The stakeholder meeting request before comment close is the highest-leverage individual action available — regulators often modify proposed rules in response to pre-comment dialogue more readily than in response to filed comments. Modeling two financial scenarios for the board — rather than one revised baseline — maintains credibility by showing the full range of outcomes without conceding the base case prematurely.' },
+    d:{ ok:false, title:'✗ Federal litigation is the last resort, not the first response',
+        body:'A preliminary injunction challenging a Medicaid proposed rule in federal court would take months to resolve, cost significantly more than the annual value of the affected same-day trips, and require demonstrating likelihood of success on the merits — a high bar for challenging agency rulemaking under the APA\'s arbitrary and capricious standard. This option should be preserved as a last resort if the rule passes without adequate modification, not deployed before the comment period even opens.' }
+  }},
+  3:{ correct:'b', feedback:{
+    a:{ ok:false, title:'✗ Describes the program without addressing NPG Goal 4',
+        body:'Response A accurately describes the LD.04.03.07 community needs chain but does not address the second question about NPG Goal 4 EP2 — the newer, more direct accreditation requirement that a 2026 surveyor is more likely to probe. A TJC surveyor asking specifically about NPG Goal 4 will note the failure to respond directly. Additionally, "strong patient satisfaction scores" is not a quality outcome in the sense TJC requires — the response needs to cite a measurable health metric (no-show rate reduction, quality measure improvement) to demonstrate that the response to the identified need is working.' },
+    b:{ ok:true, title:'✓ Correct — Complete chain for both standards with measurable outcomes',
+        body:'Response B is correct for three reasons. First, it traces the complete LD.04.03.07 chain — documented need with specific data (14% no-vehicle households, HRSA designation), implementation strategy filed with Schedule H, operational activity (1,200 trips), measured outcome (38% no-show reduction), and reporting mechanism (Schedule H Part I Line 7e). Second, it directly addresses NPG Goal 4 EP2 by describing the specific workflow — transportation access screening question at check-out — and explaining how it satisfies both elements of the standard: identification of the need and linkage to a referral resource. Third, the response demonstrates that both standards are addressed through a single integrated program design, not two parallel compliance exercises. This level of integration signals program maturity to the surveyor.' },
+    c:{ ok:false, title:'✗ Defers to documentation rather than demonstrating knowledge',
+        body:'Referring to documentation in the compliance office during a verbal TJC survey question signals that the executive cannot independently articulate the program\'s compliance chain. TJC surveyors interpret this as a governance gap — the question should be answerable by any senior leader without consulting a file. Deferral is appropriate for highly technical questions outside one\'s domain; it is not appropriate for a question about your own community health program.' },
+    d:{ ok:false, title:'✗ Partially answers LD.04.03.07 and provides thin NPG Goal 4 response',
+        body:'Response D mentions the transportation screening question but does not connect it to the NPG Goal 4 EP2 requirement to link identified patients to a referral resource — not just screen them. A screening program that identifies transportation barriers without offering the NEMT program as a referral resource satisfies only half the standard. Additionally, "implemented in January 2026 in advance of the effective date" is a compliance milestone, not a demonstration that the screening is integrated with the clinical program — which is what the surveyor is assessing.' }
+  }}
 };
 
-function buildDebrief() {
-  const score = Object.values(answers).filter(a => a === 'correct').length;
-  const pct = Math.round((score / 3) * 100);
-  document.getElementById('scoreRing').style.setProperty('--pct', pct);
-  document.getElementById('debriefNum').textContent = score;
-  document.getElementById('debriefMsg').textContent =
-    score === 3 ? "Excellent. You are ready to present a compliance-grounded NEMT program to a board and respond to regulatory scrutiny with confidence." :
-    score === 2 ? "Strong performance. Review the scenario where you were incorrect — the expert rationale identifies the specific reasoning gap to address before board presentation." :
-    score <= 1 ? "The regulatory framework requires deeper study before program launch. Work through each expert analysis carefully, then return to the scenarios." : '';
+function answer(q, choice){
+  if(answers['q'+q]!==undefined) return;
+  var qd=Q[q], fd=qd.feedback[choice]||{ok:false,title:'No feedback',body:''};
+  answers['q'+q]=fd.ok; if(fd.ok) score++;
+  var container=document.getElementById('q'+q+'choices');
+  container.querySelectorAll('.choice-btn').forEach(function(btn,i){
+    var l='abcd'[i]; btn.disabled=true;
+    if(l===qd.correct) btn.classList.add('reveal-correct');
+    else if(l===choice&&!fd.ok) btn.classList.add('selected-wrong');
+    else if(l===choice&&fd.ok) btn.classList.add('selected-correct');
+    else btn.classList.add('dimmed');
+  });
+  var fb=document.getElementById('q'+q+'fb');
+  fb.className='feedback-box '+(fd.ok?'correct':'wrong');
+  fb.style.display='block';
+  fb.innerHTML='<h4>'+fd.title+'</h4><p>'+fd.body+'</p>';
+  document.getElementById('q'+q+'next').disabled=false;
+  initProgress();
+}
 
-  const container = document.getElementById('debriefItems');
-  container.innerHTML = '';
-  [1,2,3].forEach(q => {
-    const wasCorrect = answers[q] === 'correct';
-    const yourAnswer = Object.keys(FEEDBACK[q]).find(k => {
-      const qEl = document.getElementById(`q${q}opts`);
-      return qEl && qEl.querySelector(`.q-opt.${wasCorrect?'revealed-correct':'incorrect'} .q-letter`)?.textContent === k;
-    }) || '—';
-    const div = document.createElement('div');
-    div.className = 'debrief-item';
-    div.innerHTML = `
-      <div class="debrief-q">${Q_TITLES[q]}</div>
-      <div class="debrief-your" style="color:${wasCorrect?'var(--green)':'var(--red)'};">${wasCorrect?'✓':'✗'} Your response was ${wasCorrect?'correct':'incorrect'}</div>
-      <div class="debrief-correct">Correct answer: ${CORRECT_TEXT[q]}</div>
-      <div class="debrief-exp">${EXPERT[q]}</div>
-    `;
+// ── DEBRIEF ───────────────────────────────────────────────────────────────
+var Q_TITLES={ 1:'Application 1 — The Bank Contribution Question (AKS Safe Harbor)', 2:'Application 2 — The Prior Authorization Proposed Rule (State Regulatory Risk)', 3:'Application 3 — The TJC Surveyor (2026 Accreditation Preparedness)' };
+var CORRECT_ANSWERS={ 1:'B — Governance solution: document independence of clinical eligibility determination; disclose to board with solution, not alarm.', 2:'C — Complete regulatory engagement: public comments with financial evidence, hospital association coalition, stakeholder meeting, dual scenario modeling.', 3:'B — Complete dual-standard response: LD.04.03.07 chain with measurable outcomes; NPG Goal 4 EP2 with both identification and referral linkage described.' };
+var EXPERT_BRIEF={ 1:'The independence of clinical eligibility determination is the single document that separates a well-protected program from an AKS-exposed one. It must be produced in writing before the board presentation, signed by the clinical team, and reviewed by healthcare counsel.', 2:'The comment period is the highest-leverage intervention available. CMS SMD 23-006\'s federal hook — prohibiting denial of NEMT based on prior administrative barriers — is the strongest legal argument available against a 48-hour prior authorization rule. Use it.', 3:'NPG Goal 4 EP2 is the 2026 standard that most NEMT programs are not yet prepared to answer. The correct response demonstrates that the program satisfies both the identification requirement and the referral linkage requirement — through a single integrated workflow, not two separate compliance exercises.' };
+
+function renderDebrief(){
+  var pct=Math.round((score/TOTAL_Q)*100);
+  document.getElementById('scoreRing').style.setProperty('--pct',pct);
+  document.getElementById('debriefNum').textContent=score;
+  var msgs=['Review each decision carefully — each scenario reflects a real executive judgment error with direct regulatory, financial, or accreditation consequences.','Good progress. The scenario you missed reflects a nuanced judgment call. Review the expert rationale — the specific documents and arguments cited are the standard of practice.','Excellent. You demonstrated compliance-grounded executive judgment across all three scenarios. You are prepared to present this program to a board and a regulator.'];
+  document.getElementById('debriefMsg').textContent=msgs[Math.min(score,2)];
+  var container=document.getElementById('debriefItems'); container.innerHTML='';
+  [1,2,3].forEach(function(q){
+    var wasCorrect=answers['q'+q]===true;
+    var div=document.createElement('div'); div.className='debrief-card';
+    div.innerHTML='<h4>'+Q_TITLES[q]+'</h4>'
+      +'<div class="debrief-verdict '+(wasCorrect?'ok':'ng')+'">'+(wasCorrect?'✓ Correct':'✗ Incorrect')+'</div>'
+      +'<p style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:5px;">Correct answer: '+CORRECT_ANSWERS[q]+'</p>'
+      +'<div class="debrief-expert">'+EXPERT_BRIEF[q]+'</div>';
     container.appendChild(div);
   });
 }
 
-// ═══ TAB SWITCHING ════════════════════════════════════════════════════════════
-function switchTab(ns, id, btn) {
-  document.querySelectorAll(`[id^="${ns}-"]`).forEach(p => p.classList.remove('active'));
-  document.getElementById(`${ns}-${id}`).classList.add('active');
-  btn.closest('.tab-bar').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-}
-
-// ═══ INIT ═════════════════════════════════════════════════════════════════════
-buildDots();
-updateProgress();
+// ── INIT ──────────────────────────────────────────────────────────────────
+initProgress();
 </script>
 </body>
 </html>
